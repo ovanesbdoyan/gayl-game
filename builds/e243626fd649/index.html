@@ -93,7 +93,9 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
-	<script>// The game opts in at startup. Leave desktop touch monitors and studio pages alone.
+	<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>// The game opts in at startup. Leave desktop touch monitors and studio pages alone.
 (() => {
     const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
         || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -148,6 +150,14 @@ body {
             }
             document.body.append(pad);
             const stick = pad.querySelector('#stick');
+            // Safari can still zoom on a second tap despite touch-action: none.
+            // Gestures here are handled by Pointer Events, including camera pinch.
+            for (const type of ['touchstart','touchend','dblclick','gesturestart','gesturechange']) {
+                pad.addEventListener(type, e => {
+                    if (e.cancelable) e.preventDefault();
+                }, {passive:false});
+            }
+            let lastSprint = -Infinity;
             const fingers = new Map();
             const cameras = () => [...fingers.values()].filter(f => f.key === 'look');
             const span = ([a,b]) => Math.hypot(a.x-b.x,a.y-b.y);
@@ -167,6 +177,11 @@ body {
                 e.preventDefault();
                 const key = stick.contains(e.target) ? 'stick' : e.target.dataset.key || 'look';
                 if (key !== 'look' && [...fingers.values()].some(f => f.key === key)) return;
+                // A quick double tap must not immediately toggle sprint back off.
+                if (key === 'Sprint') {
+                    if (e.timeStamp - lastSprint <= 350) return;
+                    lastSprint = e.timeStamp;
+                }
                 pad.setPointerCapture(e.pointerId);
                 fingers.set(e.pointerId,{key,x:e.clientX,y:e.clientY});
                 if (key === 'stick') move(e.clientX,e.clientY);
@@ -198,6 +213,7 @@ body {
             };
             pad.oncontextmenu = e => e.preventDefault();
             function reset() {
+                lastSprint = -Infinity;
                 fingers.clear();
                 center();
                 for (const b of Object.values(buttons)) b.classList.remove('active');
@@ -214,6 +230,84 @@ body {
         }
     };
 })();
+// Enter fullscreen on the document so that the touch overlay stays above Godot.
+window.gaylScreen = function () {
+    const root = document.documentElement;
+    const canvas = document.getElementById('canvas');
+    const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+    if (window.gaylAtmosphere || standalone) return;
+    const button = document.createElement('button');
+    button.id = 'game-screen';
+    button.type = 'button';
+    const note = document.createElement('div');
+    note.id = 'screen-help';
+    note.setAttribute('role','status');
+    const style = document.createElement('style');
+    style.textContent = `
+#game-screen, #screen-help {
+    position:fixed; z-index:4; right:max(12px,env(safe-area-inset-right));
+    top:max(48px,8vh); background:#111d23bd; color:#fff3d4;
+    border:1px solid #ffe7af99; border-radius:12px; touch-action:manipulation;
+    box-shadow:0 2px 6px #0004; -webkit-tap-highlight-color:transparent;
+}
+#game-screen { width:44px; height:44px; padding:9px; cursor:pointer }
+#game-screen:hover { background:#384330eb }
+#screen-help { top:calc(max(48px,8vh) + 50px); padding:12px; font:14px/1.4 system-ui;
+    max-width:min(280px,76vw); pointer-events:none }
+#screen-help:empty { display:none }
+html.game-hide-cursor #canvas { cursor:none !important }
+`;
+    document.head.append(style);
+    document.body.append(button,note);
+    const active = () => document.fullscreenElement || document.webkitFullscreenElement;
+    let timer;
+    function hint(text) {
+        note.textContent = text;
+        clearTimeout(timer);
+        timer = setTimeout(() => note.textContent = '', 6500);
+    }
+    function sync() {
+        const full = !!active();
+        const label = full ? 'Exit fullscreen' : 'Fullscreen';
+        button.title = label;
+        button.setAttribute('aria-label',label);
+        button.hidden = document.pointerLockElement === canvas;
+        const path = full ? 'M9 3V9H3M15 3V9H21M3 15H9V21M21 15H15V21'
+                          : 'M9 3H3V9M15 3H21V9M3 15V21H9M21 15V21H15';
+        button.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${path}"/></svg>`;
+        root.classList.toggle('game-hide-cursor', full && !window.gaylTouch);
+    }
+    function changed() {
+        if (!active() && document.pointerLockElement === canvas) document.exitPointerLock();
+        sync();
+    }
+    document.addEventListener('fullscreenchange',changed);
+    document.addEventListener('webkitfullscreenchange',changed);
+    document.addEventListener('pointerlockchange', sync);
+    button.onclick = async () => {
+        canvas.focus();
+        try {
+            if (active()) {
+                await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                return;
+            }
+            const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+            if (!enter) throw new Error('Fullscreen unavailable');
+            // Fullscreen consumes activation. Ask for pointer lock first in the same gesture.
+            if (!window.gaylTouch && canvas.requestPointerLock) {
+                try { canvas.requestPointerLock()?.catch(() => {}); } catch {}
+            }
+            await enter.call(root);
+        } catch {
+            document.exitPointerLock?.();
+            hint(/iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
+                ? 'In Safari, choose Share → Add to Home Screen, then open GAYL from its icon.'
+                : 'Open the game in a separate browser tab to use fullscreen.');
+            return;
+        }
+    };
+    sync();
+};
 </script></head>
 	<body>
 		<canvas id="canvas">
@@ -1373,6 +1467,7 @@ const engine = new Engine(GODOT_CONFIG);
 			},
 		}).then(() => {
 			setStatusMode('hidden');
+            window.gaylScreen();
 		}, displayFailureNotice);
 	}
 }());

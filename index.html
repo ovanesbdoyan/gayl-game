@@ -1,3 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache"><title>GAYL</title></head><body style="background:#151d19;color:#ddd;font:16px system-ui;padding:2em">Loading latest GAYL build…<script>
-fetch("latest.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(v=>location.replace(v.path)).catch(()=>{document.body.textContent="Unable to load latest build. Please reload.";});
+const phone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const mode = new URLSearchParams(location.search).get("mode");
+const mobile = mode === 'mobile' || (phone && mode !== 'desktop');
+fetch("latest.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(v=>location.replace(mobile && v.mobile ? v.mobile : v.path)).catch(()=>{document.body.textContent="Unable to load latest build. Please reload.";});
 </script></body></html>

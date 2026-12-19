@@ -835,7 +835,7 @@ if(!new URLSearchParams(location.search).has("air")){(() => {
     // Keep model downloads independent of slow WebGL frames. One worker per
     // requested species, terminated immediately when the wolf leaves range.
     async function background(spec, signal) {
-        const base = new URL('detail/',document.baseURI).href;
+        const base = new URL('../6b6033261fc7/detail/',document.baseURI).href;
         const transfer = window.gaylTransfer;
         if (typeof Worker !== 'undefined') {
             let worker, url;

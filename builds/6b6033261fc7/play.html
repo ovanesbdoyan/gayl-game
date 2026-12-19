@@ -1,0 +1,4 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GAYL · Живая погода</title><body style="background:#101815;color:white;font:20px system-ui"><a style="color:white" href="index.html">ПК</a> · <a style="color:white" href="mobile/index.html">Телефон</a><script>
+const mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))
+location.replace((mobile?'mobile/':'')+'index.html'+location.search+location.hash)
+</script></body></html>

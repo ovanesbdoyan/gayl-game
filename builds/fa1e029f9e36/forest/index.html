@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAYL · Дальние кроны</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101815;color:#f5f2e9;font:16px/1.5 system-ui}main{max-width:1200px;margin:4vh auto;padding:0 4vw 4vh}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{letter-spacing:.19em;font-size:14px;font-weight:bold;color:#d3e4bc}a{color:#d3e4bc;letter-spacing:normal;font-weight:500}h1{font:normal clamp(30px,5vw,56px) Georgia;margin:5vh 0 6px}p,footer{color:#b4c2b7}nav{justify-content:flex-start;margin:24px 0 14px}button{background:#23332d;color:#ebece4;border:1px solid #394e43;font:inherit;cursor:pointer;padding:8px 15px;border-radius:8px}button[aria-pressed=true]{background:#d0e6b0;color:#0f2017}figure{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;--pos:50%}img{position:absolute;inset:0;width:100%}#before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}figure:after{content:'';position:absolute;background:#fff;left:var(--pos);width:2px;top:0;bottom:0;pointer-events:none}span{position:absolute;bottom:12px;background:#0b1613ce;border-radius:6px;padding:3px 9px;left:12px}span+span{left:auto;right:12px}input{width:100%;accent-color:#d0e6b0;cursor:ew-resize;margin:12px 0}footer{font-size:14px}figure input{position:absolute;inset:0;height:100%;margin:0;opacity:0}
+</style>
+<main><header>GAYL <a href="../../../">Открыть игру ↗</a></header><h1>Дальние кроны</h1>
+<p>Потяни разделитель, чтобы сравнить один и тот же кадр до и после обновления.</p>
+<nav></nav>
+<figure><img id="after" alt="Новые кроны"><img id="before" alt="Старые кроны"><span>До</span><span>После</span><input aria-label="Разделитель" type="range" tabindex="-1"></figure>
+<input aria-label="Доля старого кадра" type="range">
+<footer>Godot · 960 × 540 · лето · 16:00 · ясно<a href="../index.html?trees">Настройки деревьев на ПК ↗</a></footer></main>
+<script>
+const figure=document.querySelector('figure'),sliders=document.querySelectorAll('input')
+for(const input of sliders) input.oninput=()=>{figure.style.setProperty('--pos',input.value+'%');for(const s of sliders)s.value=input.value}
+for(const [i,text] of ['Лес у воды','Другой берег','Холмы','Горизонт'].entries()){
+ const b=document.createElement('button')
+ b.textContent=text
+ b.onclick=()=>{
+ for(const other of document.querySelectorAll('button'))other.setAttribute('aria-pressed',other===b)
+ for(const id of ['before','after'])document.getElementById(id).src=id+i+'.png'
+ }
+ document.querySelector('nav').append(b)
+}
+document.querySelectorAll('button')[1].click()
+</script></html>

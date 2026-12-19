@@ -233,6 +233,8 @@ body {
         }
     };
 })();
+// The first HUD draw precedes the fullscreen button.
+window.gaylHudInset={left:0,top:10/Math.max(1,innerHeight)};
 // Enter fullscreen on the document so that the touch overlay stays above Godot.
 window.gaylScreen = function () {
     const root = document.documentElement;

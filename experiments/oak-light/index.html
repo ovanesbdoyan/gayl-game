@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>GAYL · Этюды дуба</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#bdd6ce;color:#203733;font:14px system-ui}canvas{position:absolute;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,aside{position:fixed;display:flex;align-items:center;gap:10px}header{left:4vw;top:4vh;pointer-events:none}b{letter-spacing:5px;font-size:22px}small{border-left:1px solid #20373366;padding-left:14px;letter-spacing:2px;text-transform:uppercase;font-size:11px}
+aside{right:4vw;top:4vh}button{font:inherit;color:inherit;border:0;border-radius:24px;background:#fff8e3aa;padding:11px 17px;cursor:pointer;white-space:nowrap}button:hover{background:#fff9df}button.on{background:#f3d796;color:#28342f}
+footer{bottom:3vh;left:50%;transform:translateX(-50%);flex-direction:column;color:#fff9df}nav{display:flex;border-radius:32px;padding:5px;background:#132824ed;box-shadow:0 4px 24px #163e3433}nav button{background:none}nav button:hover{color:#25352b}span{text-shadow:0 1px 5px #18352f}
+#load{position:fixed;top:46%;width:100%;text-align:center}
+@media(max-width:680px){header,aside{top:18px}button{font-size:12px;padding:10px 9px}small{display:none}span{font-size:12px}footer{width:100%}b{font-size:18px}aside{gap:4px}}
+</style>
+<canvas id="sky"></canvas><canvas id="tree"></canvas><header><b>GAYL</b><small>Дуб черешчатый · Этюды</small></header>
+<aside><button id="spin">▷ Облёт</button><button id="view">Крона</button><button id="home">Целиком</button></aside>
+<footer><nav><button class="on">A · Гуашь</button><button>B · Мозаика</button><button>C · Гравюра</button></nav><span>Потяните для поворота · Колесо или щипок для зума</span></footer><div id="load">Загружаю дуб…</div>
+<script src="three.js"></script><script src="study.js"></script></html>

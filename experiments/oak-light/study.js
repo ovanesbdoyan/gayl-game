@@ -118,4 +118,4 @@ tree.onpointermove=e=>{
  if(points.size===2){let old=dist();points.set(e.pointerId,e);scale(dist()/Math.max(1,old));return}
  angle-=(e.x-a.x)*.006; y=Math.min(22,Math.max(0,y+(e.y-a.y)*2*cam.top/innerHeight));points.set(e.pointerId,e);draw()
 }
-build().catch(e=>{load.textContent='Не удалось загрузить дуб';console.error(e)})
+if(!document.body.hasAttribute("data-leaf"))build().catch(e=>{load.textContent='Не удалось загрузить дуб';console.error(e)})

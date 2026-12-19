@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<link rel=icon href="data:,"><title>GAYL · Дуб / Дуб · 25–50 см</title>
+<link rel=icon href="data:,"><title>GAYL · Дуб · 25–50 см</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#bdd6ce;color:#203733;font:14px system-ui;overflow:hidden}canvas{position:absolute;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 header,aside,footer,nav,.row{display:flex;gap:6px;align-items:center}header,aside,footer,section{position:fixed}header{left:3vw;top:22px;gap:14px}b{letter-spacing:5px;font-size:23px}small{font-weight:600;letter-spacing:2px;text-transform:uppercase;border-left:1px solid #2344;padding-left:13px}
@@ -16,4 +16,36 @@ section{right:2vw;top:72px;background:#122d28f7;color:#fffae6;padding:18px;width
 <footer><div class=row><button id=home>Целиком</button><button id=view>Крона</button><button id=closeup>Ветка</button></div>
 <nav><button>A · 25 см</button><button>B · 35 см</button><button class=on>C · 40 см</button><button>D · 50 см</button></nav><div id=status>Собираю крону…</div></footer>
 <style>header{background:#e9efddae;padding:5px 11px;border-radius:20px;top:18px}nav button,aside button{padding:9px 13px}#status{color:#fff8dc}nav{gap:0}@media(max-width:540px){nav button,aside button,.row button,.row a{padding:9px 8px;font-size:12px}#status{font-size:10px}}@media(max-width:340px){nav button,aside button{padding:8px 5px}}</style>
-<script src="three.js"></script><script src="study.js?v=leaf11"></script><script src="size.js"></script></body></html>
+<script>
+if(document.getElementById('tree').getContext('webgl2',{alpha:true,antialias:true})){
+ for(const src of ['three.js','study.js?v=leaf11','size.js']){
+  const script=document.createElement('script')
+  script.async=false
+  script.src=src
+  document.body.append(script)
+ }
+}else{
+ const photo=new Image()
+ photo.style.cssText='position:absolute;width:100%;height:100%;object-fit:contain'
+ document.body.prepend(photo)
+ const backdrop=photo.cloneNode();backdrop.alt="";backdrop.style.cssText="position:absolute;width:100%;height:100%;object-fit:cover;filter:blur(25px);transform:scale(1.12)";document.body.prepend(backdrop)
+ document.querySelectorAll('canvas').forEach(c=>c.remove())
+ document.body.style.background='linear-gradient(#a9c6c1,#fbe3b9 55%,#36564d 80%)'
+ const note=document.querySelector('aside')
+ note.textContent='Кадры 3D-сцены · без WebGL'
+ note.style.cssText='background:#fffae6cf;padding:8px;border-radius:18px;font-size:12px'
+ let variant=2,shot='home'
+ const sizes=[...document.querySelectorAll('nav button')],views=[...document.querySelectorAll('.row button')]
+ function show(){
+  sizes.forEach((b,i)=>b.classList.toggle('on',variant===i))
+  views.forEach(b=>b.classList.toggle('on',shot===b.id))
+  photo.alt='Дуб · '+sizes[variant].textContent
+  photo.src='stills/oak'+variant+shot+'.webp'
+  backdrop.src=photo.src
+  document.querySelector('#status').textContent=[141498,72193,55273,35375][variant].toLocaleString('ru')+' листьев · '+[775444,252776,202016,142318][variant].toLocaleString('ru')+' треуг. · 64 текс./м'
+ }
+ sizes.forEach((b,i)=>b.onclick=()=>{variant=i;show()})
+ views.forEach(b=>b.onclick=()=>{shot=b.id;show()})
+ show()
+}
+</script></body></html>

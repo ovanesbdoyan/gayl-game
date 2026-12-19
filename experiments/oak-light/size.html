@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<link rel=icon href="data:,"><title>GAYL · Дуб / Дуб · 25–50 см</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#bdd6ce;color:#203733;font:14px system-ui;overflow:hidden}canvas{position:absolute;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,aside,footer,nav,.row{display:flex;gap:6px;align-items:center}header,aside,footer,section{position:fixed}header{left:3vw;top:22px;gap:14px}b{letter-spacing:5px;font-size:23px}small{font-weight:600;letter-spacing:2px;text-transform:uppercase;border-left:1px solid #2344;padding-left:13px}
+aside{right:3vw;top:18px}button,select,a{background:#fffae6cf;border:none;border-radius:22px;padding:10px 15px;color:inherit;font:inherit;cursor:pointer;text-decoration:none}button:hover{background:#fffbe8;color:#28342f}button.on{background:#f6d699;color:#203733}
+footer{bottom:3vh;left:50%;transform:translateX(-50%);flex-direction:column;color:#fffbe9;gap:11px;white-space:nowrap}nav{background:#142c27f5;border-radius:28px;padding:5px;box-shadow:0 5px 16px #19392d26}nav button{background:none}.row{color:#193128}#status{font-size:12px;text-shadow:0 1px 5px #122;font-variant-numeric:tabular-nums}
+section{right:2vw;top:72px;background:#122d28f7;color:#fffae6;padding:18px;width:min(335px,96vw);max-height:calc(100dvh - 94px);overflow:auto;border-radius:18px;box-shadow:0 6px 22px #1223}section button,section select,section a{color:#193128;padding:7px 10px;font-size:13px}label{display:grid;grid-template-columns:1fr auto;gap:3px;font-size:13px;margin:12px 0}input{grid-column:1/3;width:100%;height:10px;accent-color:#f6d699}output{color:#f6d699}h3{margin:18px 0 6px;color:#eacc8d;font-size:12px;letter-spacing:2px;text-transform:uppercase}#load{display:none}
+@media(max-width:800px){small{display:none}button,select,a{font-size:12px;padding:9px 10px}b{font-size:17px;letter-spacing:2px}header{top:24px}nav,.row,aside{gap:3px}footer{gap:8px}#status{font-size:11px}}
+@media(max-width:440px){aside button,aside select{padding:9px 7px}header{font-size:10px}#light{width:82px}.row button,nav button{padding:9px 8px}}
+@media(max-height:500px){header,aside{top:5px}footer{bottom:5px;gap:2px}#status{display:none}section{top:48px;max-height:80vh}}
+</style>
+<body data-leaf><canvas id=sky></canvas><canvas id=tree></canvas>
+<header><b>GAYL</b><small>Дуб · Размер листа</small></header>
+<aside><button id=spin>Облёт</button><button id=wind>Ветер</button><button id=freeze>Пауза</button></aside>
+<footer><div class=row><button id=home>Целиком</button><button id=view>Крона</button><button id=closeup>Ветка</button></div>
+<nav><button>A · 25 см</button><button>B · 35 см</button><button class=on>C · 40 см</button><button>D · 50 см</button></nav><div id=status>Собираю крону…</div></footer>
+<style>header{background:#e9efddae;padding:5px 11px;border-radius:20px;top:18px}nav button,aside button{padding:9px 13px}#status{color:#fff8dc}nav{gap:0}@media(max-width:540px){nav button,aside button,.row button,.row a{padding:9px 8px;font-size:12px}#status{font-size:10px}}@media(max-width:340px){nav button,aside button{padding:8px 5px}}</style>
+<script src="three.js"></script><script src="study.js?v=leaf11"></script><script src="size.js"></script></body></html>

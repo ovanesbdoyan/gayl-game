@@ -115,8 +115,11 @@ function book(){
    b.onclick=()=>{focus(r.id);root.querySelector('aside').scrollTop=0}
  }
 }
+let lastMini=-Infinity
 function draw(mini){
+ if(mini && window.gaylTouch && performance.now()-lastMini<65)return
  const el=$(mini?'local':'map'),w=el.clientWidth,h=el.clientHeight;if(!w||!h)return
+ if(mini)lastMini=performance.now()
  const d=Math.min(2,devicePixelRatio),ctx=el.getContext('2d')
  if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}
  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
@@ -166,7 +169,14 @@ function toggle(value){
  if(!ready)return
  open=value;$('panel').hidden=!value;cmd('pause',{flag:open&&$('pause').checked})
  if(open){if(shelf==='seen'&&!selected)lastBook='';document.exitPointerLock?.();cx=s.x;cz=s.z;zoom=Math.min($('map').clientWidth,$('map').clientHeight)/1050}
- else document.getElementById('canvas')?.focus()
+ else {
+  if(window.gaylTouch){
+   // Release the full-screen 2D surface until the next map visit.
+   $('map').width=$('map').height=1
+   lastMini=-Infinity
+  }
+  document.getElementById('canvas')?.focus()
+ }
  refresh()
 }
 $('mini').onclick=()=>toggle(true);$('close').onclick=()=>toggle(false);$('close').hidden=studio

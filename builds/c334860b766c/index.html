@@ -1567,7 +1567,29 @@ async function loadParts(file, raw) {
         }
     }
     await Promise.all(Array.from({length:2},worker));
-    if(file==="index.pck") return direct ? output.buffer : wolfPack(output);
+    if(file==="index.pck"){
+        if(!direct) return wolfPack(output);
+        // c334860b766c only. Reuse the wolf's authored 1024 mip chains.
+        // Keep the pack layout and update each entry's size and digest.
+        const bytes=new Uint8Array(output.buffer), view=new DataView(output.buffer);
+        const wolfMips=[[43088780, 26706896, 4230930, 2622076, [171, 105, 114, 125, 7, 96, 158, 217, 4, 70, 54, 250, 23, 6, 166, 138]], [43088896, 30938112, 7188804, 4374894, [170, 20, 97, 45, 83, 187, 231, 17, 223, 77, 95, 241, 199, 197, 147, 100]], [43089008, 38127200, 171884, 103664, [166, 67, 212, 4, 9, 105, 241, 23, 166, 136, 1, 102, 9, 232, 77, 83]]];
+        const u32=i=>view.getUint32(i,true);
+        if(bytes.length===43107624 && wolfMips.every(([dir,start,size,skip]) =>
+            u32(dir)+u32(24)===start && u32(dir+8)===size &&
+            u32(start)===0x32545347 && u32(start+44)===11 && u32(start+52)+4===skip)){
+            for(const [dir,start,size,skip,digest] of wolfMips){
+                bytes.copyWithin(start+52,start+52+skip,start+size);
+                view.setUint32(start+8,1024,true);
+                view.setUint32(start+12,1024,true);
+                view.setUint16(start+40,1024,true);
+                view.setUint16(start+42,1024,true);
+                view.setUint32(start+44,10,true);
+                view.setUint32(dir+8,size-skip,true);
+                bytes.set(digest,dir+16);
+            }
+        }
+        return output.buffer;
+    }
     return raw ? new Response(output,{headers:{'Content-Type':'application/wasm'}}) : output.buffer;
 }
 
@@ -2159,7 +2181,16 @@ const Engine = (function () {
 							me.rtenv['copyToFS'](file.path, file.buffer);
 						}
 						preloader.preloadedFiles.length = 0; // Clear memory
-						me.rtenv['callMain'](me.config.args);
+						if (gaylIOS) {
+                            const settings = `[application]
+run/max_fps=30
+[rendering]
+lights_and_shadows/directional_shadow/size=1024
+lights_and_shadows/directional_shadow/size.mobile=1024
+`;
+                            me.rtenv.copyToFS('/override.cfg',new TextEncoder().encode(settings).buffer);
+                        }
+                        me.rtenv['callMain'](me.config.args);
 						initPromise = null;
 						me.installServiceWorker();
 						resolve();
@@ -2379,6 +2410,6 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	<script src="atlas.js"></script><script src="map.js"></script></body>
+	<script src="atlas.js"></script><script src="map.js?v=ios3"></script></body>
 </html>
 

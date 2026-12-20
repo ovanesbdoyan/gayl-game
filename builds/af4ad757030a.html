@@ -7,7 +7,7 @@
 <header><div><b>GAYL</b>　 /　 Wolf Studio</div><small>ИССЛЕДОВАНИЕ 02　·　GALLOP.MOV</small></header>
 <div class="row" style="justify-content:space-between"><h1>Галоп волка</h1><small>8 м/с　 ·　 3,73 м за цикл　 ·　 60 фаз</small></div>
 <main></main>
-<nav><button id="play">Пауза</button><button id="prev" aria-label="Предыдущий кадр">‹</button><button id="next" aria-label="Следующий кадр">›</button><select id="rate"><option value=".25">0,25×</option><option value=".5" selected>0,5×</option><option value="1">1×</option></select><input id="seek" type="range" min="0" max="59" value="0" aria-label="Фаза шага"><output></output></nav>
+<nav><button id="play" disabled>Загрузка…</button><button id="prev" aria-label="Предыдущий кадр">‹</button><button id="next" aria-label="Следующий кадр">›</button><select id="rate"><option value=".25">0,25×</option><option value=".5" selected>0,5×</option><option value="1">1×</option></select><input id="seek" type="range" min="0" max="59" value="0" aria-label="Фаза шага"><output></output></nav>
 <div class="row"><button onclick="document.body.classList.toggle('solo');this.textContent=document.body.classList.contains('solo')?'Все три':'Увеличить C'">Увеличить C</button><label><input type="checkbox" id="bio" checked>C · Living Wolf</label><label><input type="checkbox" id="bones">Скелет</label><label><input type="checkbox" id="dots">Точки</label><label><input type="checkbox" id="trace">Траектория</label><label><input type="checkbox" id="com">Центр масс</label><label><input type="checkbox" id="contact" checked>Опоры</label></div>
 <section><div class="row"><select id="joint" aria-label="Сустав"></select><small>Высота относительно среднего за цикл　 <i>А · Видео</i>　 B · Прежний　 <em>C · Новый</em></small></div><canvas id="chart"></canvas></section>
 <footer>В видео есть повторы кадров. Между ключевыми позами точки интерполированы. Часть дальней стороны скрыта, полые точки показывают восстановленные положения. Центр масс приблизительный. График нормирован по высоте корпуса. ЛП и ПП — передние лапы, ЛЗ и ПЗ — задние. Цветная метка означает опору.<br>А — фрагмент записи, синхронизированный по фазе. B и C — кадры из Godot. Выключите Living Wolf, чтобы увидеть чистый клип C. Пробел — пауза, стрелки — шаг по кадрам.</footer>
@@ -21,7 +21,7 @@ const chains=[[[3,0,17,1,16,2],[1,18],...[0,1,2,3].map(i=>[i<2?18:0,12+i,8+i,4+i
 const colors=['#81dec9','#c2c8d6','#ffcb80'];
 const cards=['A　Видео','B　Прежний галоп','C　Новый галоп'].map((title,i)=>{
  const a=document.createElement('article');a.innerHTML='<h3>'+title+'<small></small></h3><canvas width="512" height="356"></canvas>';document.querySelector('main').append(a);return a});
-let frame=0,playing=true,last=performance.now();
+let frame=0,playing=false,last=null,ready=false,request=null;
 function line(c,ar,color,width=2){c.beginPath();ar.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=width;c.stroke()}
 function point(c,p,color,r,fill=true){c.beginPath();c.arc(...p,r,0,7);c.fillStyle=color;c.strokeStyle=color;c.lineWidth=2;fill?c.fill():c.stroke()}
 function draw(){
@@ -43,11 +43,42 @@ function draw(){
  const scale=96/Math.max(.02,...graphs.flat().map(Math.abs));graphs.forEach((ys,i)=>line(gc,ys.map((y,n)=>[n*g.width/59,112+y*scale]),colors[i],4));
  line(gc,[[k*g.width/59,0],[k*g.width/59,224]],'#ffffff');$('seek').value=k;document.querySelector('output').textContent=String(k+1).padStart(2,'0')+' / 60'
 }
-function toggle(b){playing=b;$('play').textContent=b?'Пауза':'Пуск'}
-function move(delta){toggle(false);frame=(Math.floor(frame)+delta+60)%60;draw()}
+function schedule(){
+ if(ready && request===null) request=requestAnimationFrame(loop)
+}
+function toggle(b){
+ if(!ready)return;
+ playing=b;last=null;
+ $('play').textContent=b?'Пауза':'Пуск';
+ if(playing)schedule()
+}
+function move(delta){if(!ready)return;toggle(false);frame=(Math.floor(frame)+delta+60)%60;draw()}
 $('play').onclick=()=>toggle(!playing);$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
 $('seek').oninput=e=>{frame=+e.target.value;move(0)};
 document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(['ArrowRight','ArrowLeft',' '].includes(e.key)){e.preventDefault();e.key===' '?toggle(!playing):move(e.key==='ArrowRight'?1:-1)}};
-let dirty=true;window.onresize=document.onchange=()=>dirty=true;function loop(t){if(!playing&&!dirty){last=t;requestAnimationFrame(loop);return}dirty=false;if(playing)frame=(frame+(t-last)*60/(28000/60)*+$('rate').value)%60;last=t;draw();requestAnimationFrame(loop)}
-Promise.all(Object.values(data).flatMap(d=>d.images.map((s,i)=>{let img=new Image();img.src='data:image/webp;base64,'+s;d.images[i]=img;return img.decode()}))).then(()=>{last=performance.now();requestAnimationFrame(loop)})
+window.onresize=document.onchange=schedule;
+document.addEventListener('visibilitychange',()=>{last=null;schedule()});
+function loop(t){
+ request=null;
+ if(playing && last!==null){
+  const elapsed=Math.max(0,t-last);
+  frame=(frame+elapsed*60/(28000/60)*+$('rate').value)%60
+ }
+ last=t;draw();
+ if(playing)schedule()
+}
+for(const id of ['prev','next','seek'])$(id).disabled=true;
+Promise.all(Object.values(data).flatMap(d=>d.images.map((s,i)=>{
+ const img=new Image();
+ img.src='data:image/webp;base64,'+s;d.images[i]=img;
+ return img.decode()
+}))).then(()=>{
+ ready=true;
+ for(const id of ['prev','next','seek','play'])$(id).disabled=false;
+ toggle(true)
+}).catch(()=>{
+ $('play').disabled=false;$('play').textContent='Повторить';
+ $('play').onclick=()=>location.reload();
+ document.querySelector('output').textContent='Ошибка загрузки кадров'
+})
 </script></html>

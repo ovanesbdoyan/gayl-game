@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAYL · Следы на снегу</title><style>
+*{box-sizing:border-box}body{margin:auto;background:#101a24;color:#eef6fc;max-width:1060px;padding:4vw;font:16px/1.5 system-ui}
+h1{line-height:1.1;font-size:clamp(32px,6vw,54px);margin:12px 0}p{color:#c8d9ec}a{color:#ffc688}img{width:100%;display:block;border-radius:12px}figure{margin:0}section{display:grid;grid-template-columns:1fr 1fr;gap:16px}figcaption{padding:10px 0}small{color:#ffc688;letter-spacing:.15em}header{display:flex;justify-content:space-between;align-items:center}button{background:#ffd092;padding:12px 22px;border:0;border-radius:10px;font:inherit;cursor:pointer}div{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:16px 0}
+@media(max-width:660px){section{grid-template-columns:1fr}}
+</style>
+<header><small>GAYL　 /　 ЯНВАРЬ</small><a href="./?stories=1">Открыть игру ↗</a></header>
+<h1>Следы на снегу</h1>
+<p>Одинаковые отпечатки, свет и камера в тестовой сцене Godot. Переключайте кадры, чтобы сравнить края следов и углубление вдоль тропы.</p>
+<img id="view" src="after.png" alt="Сглаженные следы"><div><button id="flip">Показать до</button><b id="state">После</b></div>
+<section><figure><a href="before.png"><img src="before.png" alt="До"></a><figcaption>До · шаг сетки 25 см</figcaption></figure><figure><a href="after.png"><img src="after.png" alt="После"></a><figcaption>После · шаг сетки вблизи 6,25 см</figcaption></figure></section>
+<h2>В движении</h2><img src="run.jpg" alt="Волк бежит через глубокий снег"><p>Чтобы проверить в игре, откройте карту и выберите январь.</p>
+<script>let after=true;document.querySelector('#flip').onclick=function(){after=!after;const v=document.querySelector('#view');v.src=after?'after.png':'before.png';v.alt=document.querySelector('#state').textContent=after?'После':'До';this.textContent=after?'Показать до':'Показать после'}</script></html>

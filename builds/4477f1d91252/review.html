@@ -1,0 +1,38 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>GAYL · Туши и порции</title>
+<style>
+body{margin:auto;padding:5vw;max-width:1080px;background:#142125;color:#f7eedb;font:17px/1.5 system-ui}b,a,strong{color:#ffc680}h1,h2{line-height:1.15;margin:1.4em 0 .5em}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}figure{margin:0;background:#26333a;border-radius:12px;overflow:hidden}img{width:100%;display:block}figcaption,td,th{padding:.7em;text-align:left}p{max-width:74ch}small{color:#aec4c4}table{border-collapse:collapse;font-size:clamp(12px,2vw,16px)}td,th{border-bottom:1px solid #516264}a{display:inline-block;margin-right:18px}
+</style>
+<b>G A Y L　/　ПРОТОТИП 01</b>
+<h1>Туши и порции</h1>
+<p><a href="./?perf=1&amp;ragdoll=1&amp;carcass=1">Открыть Studio</a><a href="./?stories=1">Проверить в игре</a></p>
+<p>Выбери вид и вариант, нажми «Создать». Кнопки «Спереди» и «Сзади» подставляют образец к морде. Нажми E и дождись конца действия. «Камера» переключает осмотр и игровой вид. Включи «Якоря», чтобы увидеть точки питания. Для проверки последнего кусочка нажми «Последняя», затем E.</p>
+<h2>Благородный олень</h2>
+<section>
+<figure><img src="Buckwhole.png" alt="Целая туша"><figcaption>Целая туша · 58000 г</figcaption></figure>
+<figure><img src="Buckfront.png" alt="Передняя часть"><figcaption>Передняя часть · 12975 г</figcaption></figure>
+<figure><img src="Buckrear.png" alt="Задняя часть"><figcaption>Задняя часть · 19500 г</figcaption></figure>
+<figure><img src="Buckhead.png" alt="Голова"><figcaption>Голова · 1020 г</figcaption></figure>
+<figure><img src="Buckleg.png" alt="Передняя нога"><figcaption>Передняя нога · 2400 г</figcaption></figure>
+<figure><img src="Buckribs.png" alt="Частично объедена"><figcaption>Частично объедена · 20108 г</figcaption></figure>
+<figure><img src="Buckbones.png" alt="Кости"><figcaption>Кости · 0 г</figcaption></figure>
+</section><h2>Лесная мышь</h2><section>
+<figure><img src="Mousewhole.png" alt="Целая туша"><figcaption>Целая туша · 12 г</figcaption></figure>
+<figure><img src="Mousefront.png" alt="Передняя часть"><figcaption>Передняя часть · 4 г</figcaption></figure>
+<figure><img src="Mouserear.png" alt="Задняя часть"><figcaption>Задняя часть · 8 г</figcaption></figure>
+<figure><img src="Mouseribs.png" alt="Частично объедена"><figcaption>Частично объедена · 6 г</figcaption></figure>
+<figure><img src="Mousebones.png" alt="Кости"><figcaption>Кости · 0 г</figcaption></figure>
+</section>
+<p><small>Снимки Godot Compatibility. Для сравнения секций модель показана в исходной позе рига. В игре позу определяет состояние тела. Массы экспериментальные.</small></p>
+<h2>Проверка в Chromium</h2>
+<p>До еды у оленя было 20 108 г, после поедания остатка с головы и повторной загрузки объекта осталось 19 003 г. Задние зоны остались прежними. Волк получил 1,257 процентного пункта сытости и 1,3812 пункта здоровья. Сохранения Studio отключены.</p>
+<section><a href="studio.png"><img src="studio.png" alt="Олень в браузере"></a><a href="mouse.png"><img src="mouse.png" alt="Мышь в браузере"></a></section>
+<h2>Стоимость неподвижных останков</h2>
+<p>12 одинаковых моделей на одном ракурсе. Godot 4.7.2, Linux, программный OpenGL Mesa llvmpipe, 540 × 450. После 8 кадров прогрева измерены 32 кадра на состояние. Время в миллисекундах.</p>
+<table><tr><th>Модели</th><th>Вызовы</th><th>Медиана</th><th>P95</th><th>Пик</th></tr>
+<tr><td>Целые</td><td>12</td><td>70,9</td><td>133,1</td><td>270,0</td></tr>
+<tr><td>Частично съеденные</td><td>24</td><td>235,4</td><td>457,0</td><td>459,9</td></tr>
+<tr><td>Кости</td><td>12</td><td>28,3</td><td>42,5</td><td>43,2</td></tr></table>
+<p>Срезы и рёбра требуют дополнительного прохода. Первый переход 12 туш к объеденной стадии занял 65,3 мс. При переходе к костям исходная оболочка выключается. Измерения получены на общем сервере с программным рендерингом, производительность телефона и игровой видеокарты остаётся непроверенной.</p>
+<p>Нужна художественная проверка срезов, соединений и изолированных частей на склонах. Захват использует прежние точки полного рига. Срок исчезновения костей пока не установлен.</p>
+<small>GAYL · 4477f1d91252 · исходная версия 8f8e6d455021</small></html>

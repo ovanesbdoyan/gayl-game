@@ -1,0 +1,159 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GAYL · Wolf Studio — Прыжки</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1619;color:#f7f4ea;font:15px system-ui,sans-serif;color-scheme:dark;--gold:#f8ca84;--edge:#304147;--mute:#a0b5b7}
+main{width:min(1540px,95vw);margin:auto;padding:20px 0 32px}
+header,nav,.line,footer,.tools,figcaption{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,figcaption{justify-content:space-between}
+strong{color:var(--gold);letter-spacing:.25em}header{padding-bottom:16px;border-bottom:1px solid var(--edge)}
+a{color:var(--mute);text-underline-offset:4px;font-size:13px}a:hover{color:white}
+button,select{font:inherit;background:#19282d;border:1px solid var(--edge);color:inherit;padding:9px 14px;border-radius:9px;cursor:pointer;transition:background .15s}
+button:hover,select:hover{background:#2b4045}
+button[aria-pressed=true],#play{color:#152125;background:var(--gold);border-color:transparent;font-weight:650}
+nav{margin:18px 0;gap:7px}
+#screen{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0;min-width:0;overflow:hidden;border:1px solid var(--edge);border-radius:14px;background:#101c20}
+figcaption{padding:10px 15px;font-weight:600}
+canvas{display:block;width:100%;aspect-ratio:16/9;background:#101c20}
+small,.sub,footer{font-size:13px;color:var(--mute);font-weight:400}
+#screen.over{grid-template-columns:1fr;max-width:min(100%,95vh);margin:auto}
+.over figure:first-child{display:none}
+#mix{display:none}
+.over #mix{display:inline}
+#controls{border:1px solid var(--edge);background:#132126;border-radius:14px;padding:17px 20px;margin:14px 0}
+#play{min-width:108px}
+#frame{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700}
+#seek{width:100%;margin:15px 0 13px;display:block}
+input{accent-color:var(--gold);cursor:pointer;vertical-align:middle}
+#events{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+#events button{font-size:13px;padding:7px 10px;background:transparent}
+#events button.current{border-color:var(--gold);color:var(--gold)}
+.end{margin-left:auto}
+#notice{min-height:22px;color:var(--mute);font-size:13px}
+#mode{margin-left:auto}
+@media(max-width:740px){main{width:94vw;padding-top:12px}#screen{grid-template-columns:1fr;gap:7px}
+header{padding-bottom:10px}figcaption{padding:5px 10px;font-size:13px}nav{margin:10px 0}button,select{font-size:13px;padding:8px 10px}#controls{padding:11px;margin:9px 0}#play{min-width:85px}
+#mode{margin-left:0}.tools,.line{gap:6px}#events{gap:5px}footer{font-size:12px}.hint{display:none}}
+@media(max-height:520px) and (orientation:landscape){main{padding-top:5px}header,footer,#notice{display:none}nav{margin:4px 0}#controls{margin:6px 0;padding:6px}#events{margin-top:5px}#screen{grid-template-columns:1fr 1fr}#screen:not(.over){max-width:123vh;margin:auto}figcaption{padding:3px 8px;font-size:12px}button,select{font-size:12px;padding:6px}#seek{margin:4px 0}#screen.over{max-width:60vh}}
+</style>
+<main>
+<header><div><strong>GAYL</strong>　 Wolf Studio <span class="sub"> / Прыжки</span></div><a href="../7bea208240eb/?lab=1">Предыдущая лаборатория</a></header>
+<nav><button data-id="0">Высокое бревно</button><button data-id="1">Средний барьер</button><button data-id="2">Обрыв</button>
+<button id="mode" aria-pressed="false">Наложение</button><button id="lines" aria-pressed="false">Сетка</button></nav>
+<div id="screen">
+<figure><figcaption>Референс <a id="original" target="_blank" rel="noopener">Открыть MP4</a></figcaption><canvas width="768" height="432" id="a"></canvas></figure>
+<figure><figcaption><span id="title">Волк GAYL</span><label id="mix">Референс <input type="range" id="opacity" min="0" max="100" value="48"></label><small>Godot · 24 кадра/с</small></figcaption><canvas width="768" height="432" id="b"></canvas></figure>
+</div>
+<div id="controls">
+<div class="line"><span id="frame">Кадр — / 96</span><small id="clock"></small><span class="end" id="phase"></span></div>
+<input id="seek" type="range" aria-label="Кадр" min="0" max="95" value="0">
+<div class="tools"><button id="play">▶ Пуск</button><button id="prev" aria-label="Предыдущий кадр">←</button><button id="next" aria-label="Следующий кадр">→</button><button id="start">В начало</button>
+<select aria-label="Скорость" id="rate"><option value=".125">⅛×</option><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option></select>
+<small class="end hint">Пробел — пауза　 ← → — по кадру</small></div>
+<div id="events"></div>
+</div>
+<div id="notice"></div>
+<footer><span id="note"></span><a id="asset" download>Скачать клип Godot · .res</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),ctx=['a','b'].map(k=>el(k).getContext('2d',{alpha:false}))
+const stages=[
+[[0,'Подход'],[12,'Подсед'],[28,'Передние на бревне'],[41,'Задние на бревне'],[61,'Толчок'],[70,'Передние на земле'],[87,'Задние на земле']],
+[[0,'Подход'],[36,'Подсед'],[45,'Подбор лап'],[55,'Отрыв'],[63,'Передние на земле'],[80,'Задние на земле']],
+[[0,'Подход'],[37,'Подсед'],[48,'Вытяжение'],[54,'Отрыв'],[61,'Передние на уступе'],[76,'Задние на уступе']]]
+let id=0,frame=0,playing=false,grid=false,overlay=false,stamp=0,token=0,shown=null,seq=0
+const load=url=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=url})
+const cache=new Map()
+function chunk(page){
+ if(!cache.has(page)){
+  let batch=Promise.all(['src','wolf'].map(k=>load(k+id+'-'+page+'.webp')))
+  cache.set(page,batch);batch.catch(()=>{if(cache.get(page)===batch)cache.delete(page)})
+ }
+ return cache.get(page)
+}
+function draw(){
+ if(!shown)return
+ const [n,imgs]=shown
+ function copy(c,k){c.drawImage(imgs[k],n%4*768,Math.floor(n%12/4)*432,768,432,0,0,768,432)}
+ ctx.forEach((c,k)=>{
+  c.save();copy(c,k)
+  if(k&&overlay){c.globalAlpha=el('opacity').value/100;copy(c,0);c.globalAlpha=1}
+  if(grid){
+   c.strokeStyle='#dce7de47';c.beginPath()
+   for(let x=0;x<768;x+=48){c.moveTo(x,0);c.lineTo(x,432)}
+   for(let y=0;y<432;y+=48){c.moveTo(0,y);c.lineTo(768,y)}
+   c.stroke()
+  }
+  c.restore()
+ })
+}
+async function show(n){
+ const t=++token
+ frame=(n+96)%96
+ const p=Math.floor(frame/12)
+ const wait=setTimeout(()=>{if(t===token)el('notice').textContent='Загрузка пары кадров…'},180)
+ try{
+  const imgs=await chunk(p)
+  if(t!==token)return
+  shown=[frame,imgs];draw()
+  el('frame').textContent='Кадр '+(frame+1)+' / 96'
+  el('seek').value=frame
+  el('clock').textContent=(frame/24).toFixed(3).replace('.',',')+' с'
+  let phase=stages[id].filter(s=>s[0]<=frame).pop()
+  el('phase').textContent=phase[1]
+  for(const b of el('events').children)b.classList.toggle('current',+b.dataset.frame===phase[0])
+  el('notice').textContent=(id===2&&frame<27?'Часть корпуса вне исходного кадра. ':'')+'Положение скрытых суставов восстановлено приблизительно.'
+  for(const q of cache.keys())if(![p,(p+1)%8,(p+7)%8].includes(q))cache.delete(q)
+  chunk((p+1)%8)
+ }catch(e){
+  if(t===token){pause();el('notice').textContent='Не удалось загрузить кадры. Нажмите «Пуск» для повтора.'}
+ }finally{clearTimeout(wait)}
+}
+function pause(){playing=false;seq++;el('play').textContent='▶ Пуск'}
+function go(n){pause();show(n)}
+async function toggle(){
+ if(playing)return pause()
+ playing=true;el('play').textContent='Ⅱ Пауза'
+ let run=++seq;stamp=performance.now()
+ async function tick(now){
+  if(run!==seq)return
+  const interval=1000/24/Number(el('rate').value)
+  if(now-stamp>=interval){
+   stamp=Math.max(stamp+interval,now-interval)
+   await show(frame+1)
+  }
+  if(run===seq)requestAnimationFrame(tick)
+ }
+ requestAnimationFrame(tick)
+}
+function choose(num){
+ pause();id=num;cache.clear();shown=null;ctx.forEach(c=>c.clearRect(0,0,768,432))
+ for(const b of document.querySelectorAll('[data-id]'))b.setAttribute('aria-pressed',+b.dataset.id===id)
+ el('events').replaceChildren()
+ for(const [n,txt] of stages[id]){
+  const b=document.createElement('button');b.textContent=(n+1)+' · '+txt;b.dataset.frame=n;b.onclick=()=>go(n);el('events').append(b)
+ }
+ el('asset').href=['supported','barrier','ravine'][id]+'.res'
+ el('original').href=id+'.mp4'
+ el('note').textContent='Кадры исходного MP4 и рендер клипа Godot 4.7.2 · 4 секунды'
+ show(0)
+}
+for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>choose(+b.dataset.id)
+el('play').onclick=toggle
+el('prev').onclick=()=>go(frame-1)
+el('next').onclick=()=>go(frame+1)
+el('start').onclick=()=>go(0)
+el('seek').oninput=e=>go(+e.target.value)
+el('mode').onclick=()=>{
+ overlay=!overlay;el('mode').setAttribute('aria-pressed',overlay)
+ el('screen').classList.toggle('over',overlay);el('title').textContent=overlay?'Наложение':'Волк GAYL';draw()
+}
+el('opacity').oninput=draw
+el('lines').onclick=()=>{grid=!grid;el('lines').setAttribute('aria-pressed',grid);draw()}
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.target===el('opacity'))return
+ if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();if(e.code==='Space'){if(!e.repeat)toggle()}else go(frame+(e.code==='ArrowLeft'?-1:1))}
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+choose(0)
+</script></html>

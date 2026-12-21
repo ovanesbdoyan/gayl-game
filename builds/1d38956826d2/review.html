@@ -1,0 +1,22 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>GAYL · Анатомия туши</title>
+<style>
+*{box-sizing:border-box}body{background:#111d22;color:#ede7d9;font:17px/1.5 system-ui;margin:auto;padding:5vw;max-width:1220px}h1,h2{line-height:1.08}h1{font-size:clamp(35px,5vw,68px);margin:.3em 0}h2{margin:1.9em 0 .8em}a{color:#eebd7f}nav{display:flex;gap:1em;flex-wrap:wrap;align-items:center}nav a:first-child{background:#eebd7f;color:#182629;font-weight:650;text-decoration:none;padding:.65em 1em;border-radius:8px}p{max-width:68ch;color:#bfd0ce}small{color:#efbe80;letter-spacing:.16em}section{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}figure{margin:0;overflow:hidden;background:#26333a;border-radius:12px}img{width:100%;display:block}figcaption{padding:.8rem 1rem}section:first-of-type figure:first-child{grid-column:1/-1}@media(max-width:620px){section{grid-template-columns:1fr}}
+</style>
+<small>GAYL　 /　 1D38956826D2</small>
+<h1>Анатомия туши</h1>
+<p>У оленя восемь зон, у мыши две. Каждая меняется по мере поедания. На любой кадр можно нажать, чтобы рассмотреть его в полном размере.</p>
+<nav><a href="./?perf=1&ragdoll=1&carcass=1">Открыть студию</a><a href="./?stories=1">Войти в мир</a><a href="../4477f1d91252/review.html">Предыдущий вариант</a></nav>
+<h2>В браузере</h2><p>В студии выберите вид и состояние, нажмите «Создать». Для проверки порции нажмите «Спереди» или «Сзади», затем «Есть · E». Кнопка «Выгрузить ↔ вернуть» восстанавливает остатки.</p>
+<section id=web></section>
+<h2>Благородный олень</h2><p>Ниже показаны модели в исходной позе для сравнения слоёв. Разные находки могут содержать разное количество пищи. На парных кадрах свежей и старой туши масса одинакова.</p>
+<section id=deer></section>
+<h2>Мышь</h2><section id=mouse></section>
+<script>
+function show(id,prefix,rows){document.getElementById(id).innerHTML=Object.entries(rows).map(([key,title])=>{const f=prefix+key+'.png';return '<figure><a href="'+f+'"><img loading="lazy" alt="'+title+'" src="'+f+'"></a><figcaption>'+title+'</figcaption></figure>'}).join('')}
+show('web','',{studio:'Объеденная туша',skeletal:'Скелет оленя',mouse:'Останки мыши'})
+const start={whole:'Целая туша',almost:'Открылись мышцы',ribs:'Свежая туша',dry:'Старая туша'}
+const parts={front:'Передняя часть',rear:'Задняя часть'}
+show('deer','Buck',{...start,traces:'Остатки тканей',bones:'Чистые кости',...parts,head:'Голова',leg:'Нога'})
+show('mouse','Mouse',{...start,...parts,bones:'Чистые кости'})
+</script></html>

@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a23">
+<title>GAYL · Лаборатория погоды</title>
+<style>:root{color-scheme:dark;--gold:#f4c685;--ink:#f3f4ee;--muted:#a2b6c4;--stroke:#304451;--soft:#203441;--bg:#142530;--mint:#aedacf;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#0d1922}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse 88% 80% at 76% 0,#263e4c80,transparent 80%);padding-bottom:env(safe-area-inset-bottom)}
+a,button,input,select{font:inherit;color:inherit}
+button,a,select,summary{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;text-decoration:none;font-weight:550;border:0;min-height:39px;padding:0 14px;background:var(--soft);white-space:nowrap;transition:background-color .15s}
+button:hover,a:hover{background-color:#354e5d}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,p{margin:0}h2{line-height:1.16;font-size:23px;letter-spacing:-.03em}
+p{color:var(--muted);font-size:14px;line-height:1.5}
+header{border-bottom:1px solid var(--stroke);background:#0e1b24ba;padding-top:env(safe-area-inset-top)}
+.bar,main{max-width:1220px;margin:auto;padding:0 38px}
+.bar,.brand,nav,.intro,.tools,.scalehead,.ticks,.quick,.desc,.sheetHeading,.filtersRow,.caption,.pictureNav,.choices,footer{display:flex;align-items:center}
+.bar,.intro,.scalehead,.ticks,.sheetHeading,.caption,.pictureNav,.filtersRow{justify-content:space-between}
+.bar{height:76px;gap:12px}
+.brand{font-weight:550;font-size:17px;letter-spacing:-.02em;gap:18px}
+.brand b{font-size:21px;font-weight:800;letter-spacing:.24em;color:var(--gold)}
+.brand span{border-left:1px solid #435560;padding-left:18px}
+nav,.tools{gap:10px;font-size:14px}
+.ghost,footer button{background:none;color:var(--muted)}
+.outline{border:1px solid #435965;background:#1c303da6}
+#share{padding:0;width:40px}
+.gold{background:var(--gold);color:#14212a;font-weight:680}
+.gold:hover{background:#ffdc9c}
+#playGame{gap:0;padding:0 17px}
+#playGame svg,#scene3d svg{width:15px;margin-right:6px}
+#playGame span{margin-left:.28em}
+.intro{margin:30px 0 23px;gap:16px}
+h1{letter-spacing:-.045em;font-size:clamp(28px,3vw,38px);line-height:1.2;font-weight:655}
+.intro p{margin-top:5px}
+.layout{display:grid;grid-template-columns:minmax(305px,36%) 1fr;gap:22px;align-items:stretch}
+.panel,dialog{border:1px solid var(--stroke);border-radius:20px;background:var(--bg);overflow:hidden;box-shadow:0 12px 46px #020a121f}
+#catalog{display:flex;flex-direction:column;position:relative;min-height:0}
+.filters{padding:15px 15px 12px;border-bottom:1px solid var(--stroke)}
+#find{display:flex;align-items:center;gap:10px;background:#0c1b24;border:1px solid var(--stroke);border-radius:10px;padding:0 12px;color:#91adbd}
+#find input{background:none;border:0;width:100%;height:42px;min-width:0;color:var(--ink);font-size:14px;outline:0}
+#find:focus-within{border-color:var(--gold)}
+input::placeholder{color:#92a8b6}
+.filtersRow{gap:8px;margin-top:10px}
+#cat,#only,.quick button,.choices button{min-height:35px;border:1px solid var(--stroke);background:transparent;font-size:13px;font-weight:520;border-radius:9px;padding:0 10px}
+#cat{flex:1;min-width:0;text-overflow:ellipsis;background:var(--bg)}
+#only b{color:var(--gold);font-variant-numeric:tabular-nums}
+#cards{height:0;flex:auto;overflow:auto;scrollbar-width:thin;scrollbar-color:#405869 transparent;overscroll-behavior:contain;padding:7px}
+.card{display:grid;width:100%;grid-template-columns:82px minmax(0,1fr) auto;text-align:left;gap:12px;padding:10px 10px;margin:1px 0;white-space:normal;border-radius:12px;background:transparent;border:1px solid transparent;font-size:14px;line-height:1.25;min-height:78px}
+.card[aria-pressed=true]{background:#2c3f46;border-color:#c9aa75}
+.card img{height:auto;width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:7px;background:linear-gradient(#547b9d,#a3bdd3)}
+.card small{display:block;color:var(--muted);font-size:12px;margin-top:5px;font-weight:450}
+.card em{font-size:12px;font-variant-numeric:tabular-nums;font-style:normal;color:var(--gold)}
+.card .off{color:#ffad96}
+#empty{text-align:center;padding:35px 5px;color:var(--muted)}
+#clear{margin:10px auto;display:flex}
+.detail{min-width:0}
+.photo{position:relative;isolation:isolate;background:linear-gradient(135deg,#395673,#7c9fb0);height:clamp(228px,32vh,354px)}
+.photo img,.photo:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.photo:after{content:"";background:linear-gradient(0deg,#08151df5,#0d1d2877 34%,transparent 63%);z-index:-1}
+.caption,.pictureNav{position:absolute;left:23px;right:23px;gap:12px}
+.pictureNav{top:18px}
+.pictureNav div{display:flex;gap:7px}
+.pictureNav button,#scene3d{background:#0b1924b5;color:white;border:1px solid #f0fcff45;backdrop-filter:blur(10px);min-height:36px}
+.pictureNav button:hover,#scene3d:hover{background:#163348}
+.pictureNav div button{width:37px;padding:0}
+#picker{font-size:13px;font-weight:570}
+#ordinal{font-variant-numeric:tabular-nums}
+.caption{bottom:20px;align-items:end}
+.caption h2{font-size:clamp(22px,2.3vw,31px);text-shadow:0 1px 8px #04101944}
+#rarity{font-size:11px;letter-spacing:.12em;color:#ffe1b0;font-weight:680;text-transform:uppercase;margin-bottom:7px}
+#scene3d{font-size:14px;gap:0;flex:none}
+.settings{padding:17px 23px 15px}
+.desc{color:var(--mint);font-size:13px;flex-wrap:wrap;gap:0;font-weight:550}
+.desc span+span:before{content:"·";margin:0 9px;color:#70929a}
+#notes{margin:5px 0 15px}
+.scalehead{border-top:1px solid var(--stroke);padding-top:14px}
+.scalehead label{font-weight:600;font-size:17px}
+output{color:var(--gold);font-size:23px;font-weight:650;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:36px;cursor:pointer;margin:0;background:transparent;appearance:none;-webkit-appearance:none;display:block;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--gold) var(--pos),#405462 var(--pos));border-radius:9px;height:6px}
+input[type=range]::-moz-range-track{background:linear-gradient(90deg,var(--gold) var(--pos),#405462 var(--pos));height:6px;border-radius:9px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:21px;height:21px;background:#ffdb9f;border:3px solid #fff2d2;box-shadow:0 1px 5px #0005;border-radius:50%;margin-top:-7.5px}
+input[type=range]::-moz-range-thumb{background:#ffdb9f;border:3px solid #fff2d2;border-radius:50%;height:16px;width:16px}
+.ticks{font-size:12px;color:var(--muted)}
+.ticks span{flex:1}
+.ticks span:nth-child(2){text-align:center}.ticks span:last-child{text-align:right}
+.quick,.choices{gap:7px;flex-wrap:wrap;margin:14px 0}
+.quick button,.choices button{background:#1e3341;flex:1}
+.quick button:hover,.choices button:hover,#only:hover{background:#314956}
+.quick [aria-pressed=true],#only[aria-pressed=true]{border-color:#a29270;color:var(--gold);background:#3a3d37}
+#factor{justify-content:space-between;text-align:left;white-space:normal;width:100%;background:#0e202a;color:var(--mint);padding:10px 12px;font-weight:500;font-size:13px}
+#factor:hover{background:#213b45}
+#factor svg{width:15px}
+details{margin-top:12px;color:var(--muted);font-size:13px}details p{margin:8px 0;font-size:13px}
+summary:hover{color:var(--ink)}
+footer{gap:6px;color:var(--muted);font-size:13px;padding:11px 2px 21px}
+#saved{display:flex;gap:6px;color:var(--mint);margin-right:auto;align-items:center}
+footer button{font-size:13px;padding:0 9px}
+#saveLink{color:var(--gold)}
+dialog{width:min(470px,94vw);padding:22px;color:inherit;max-height:92dvh;overflow-y:auto}
+dialog::backdrop,#shade{background:#040c14bd;backdrop-filter:blur(5px)}
+.sheetHeading button{width:36px;min-height:36px;padding:0}
+dialog p{margin:12px 0 16px;font-size:13px}
+dialog .gold{width:100%}
+#groupRows label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+#groupRows output{font-size:17px}
+#groupRows div{padding:3px 0}
+#groupRows .active label{color:var(--gold)}
+#copyUrl{width:100%;border-radius:8px;background:#0a1923;border:1px solid var(--stroke);padding:12px;font-size:16px;margin-bottom:14px}
+#catalog .sheetHeading,.mobile{display:none}
+#shade{position:fixed;inset:0;z-index:3}
+@media(min-width:781px) and (max-height:860px){
+ .bar{height:61px}.intro{margin:15px 0}.intro p{margin-top:2px}h1{font-size:30px}.photo{height:clamp(190px,29vh,244px)}.settings{padding-top:12px;padding-bottom:11px}.scalehead{padding-top:10px}#notes{margin-bottom:11px}footer{padding-top:4px}
+}
+@media(max-width:1000px){
+ .bar,main{padding-left:20px;padding-right:20px}.layout{gap:14px}
+ .card{grid-template-columns:62px minmax(0,1fr) auto;gap:8px;font-size:13px;padding:8px}
+ .filters{padding:12px}.filtersRow{gap:5px}#cat,#only{font-size:12px;padding:0 6px}
+ .quick button{font-size:12px;padding:0 8px}.settings{padding:13px 16px}.wide{display:none}
+}
+@media(max-width:780px){
+ .bar,main{padding-left:14px;padding-right:14px}.bar{height:58px}
+ .brand span,.intro p{display:none}.brand b{font-size:17px}
+ nav{font-size:12px;gap:4px}nav a,#playGame{padding:0 10px}
+ .intro{margin:15px 0;gap:5px}.intro h1{font-size:24px}
+ .tools{font-size:13px;gap:6px}.tools button{padding:0 10px}
+ .layout{display:block}.panel{border-radius:16px}
+ .photo{height:clamp(195px,30dvh,290px)}
+ .pictureNav,.caption{left:13px;right:13px}.pictureNav{top:12px}.caption{bottom:14px}
+ .caption h2{font-size:21px}#rarity{font-size:10px;letter-spacing:.075em;margin-bottom:5px}
+ #scene3d{font-size:13px;padding:0 10px}
+ #catalog{display:none}#catalog.open{display:flex;position:fixed;inset:auto 0 0;height:88dvh;z-index:4;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ #catalog .sheetHeading{display:flex;padding:14px 13px 0}#catalog h2{font-size:20px}
+ #find input,#cat{font-size:16px}#only{font-size:13px;padding:0 10px}
+ .card{grid-template-columns:85px minmax(0,1fr) auto;font-size:14px;gap:12px}
+ .mobile{display:inline}.settings{padding:14px}
+ .desc{font-size:12px}.desc span+span:before{margin:0 6px}
+ .quick{gap:5px}.quick button{padding:0 6px;min-height:39px}
+ .scalehead label{font-size:16px}#notes{font-size:13px}
+ footer{flex-wrap:wrap;gap:2px;padding-top:9px}footer button{padding:0 7px}#saved{font-size:12px}#saved svg{width:15px}
+ dialog{padding:16px}dialog h2{font-size:20px}.choices button{font-size:12px;padding:0 8px}
+}
+@media(max-width:380px){.intro h1{font-size:20px}.tools svg:not(#share svg){display:none}.bar,.brand,nav{gap:0}.bar,main{padding-left:10px;padding-right:10px}.desc{font-size:11px}.quick button{padding:0 4px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M7 19h11a5 5 0 1 0-.7-9.94A6.9 6.9 0 0 0 4 11a4.1 4.1 0 0 0 3 8Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.2"/><circle cx="16" cy="17" r="2.2"/></symbol>
+<symbol id="loupe" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4m-3-3 2-2a4.3 4.3 0 1 1 6 6l-3 3M8 10l-3 3a4.3 4.3 0 1 0 6 6l2-2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+</defs></svg>
+<header><div class="bar">
+ <div class="brand"><b>GAYL</b><span>Лаборатория погоды</span></div>
+ <nav>
+ <a id="weather" class="ghost" href="game.html?air=1"><svg><use href="#cloud"/></svg>Погода в 3D</a>
+ <a id="playGame" class="gold" href="game.html?stories=1"><svg><use href="#play"/></svg>Играть<span class="wide"> с настройками</span></a>
+ <button id="done" class="gold" hidden>Готово</button>
+ </nav>
+</div></header>
+<main>
+ <div class="intro">
+  <div><h1>Частота неба</h1><p id="welcome">Настройте, как часто появляются облака и атмосферные явления.</p></div>
+  <div class="tools">
+   <button class="outline" id="groups"><svg><use href="#tune"/></svg>Все группы</button>
+   <button class="outline" id="share" title="Ссылка с моими настройками" aria-label="Поделиться настройками"><svg><use href="#link"/></svg></button>
+  </div>
+ </div>
+ <div class="layout">
+ <section id="catalog" class="panel" aria-label="Сценарии неба">
+  <div class="sheetHeading"><h2>Сценарии</h2><button id="closeList" aria-label="Закрыть"><svg><use href="#cross"/></svg></button></div>
+  <div class="filters">
+   <label id="find"><svg><use href="#loupe"/></svg><input id="search" type="search" aria-label="Найти сценарий" placeholder="Найти среди 60 сценариев"></label>
+   <div class="filtersRow"><select id="cat" aria-label="Тема или редкость"><option value="">Все темы</option></select><button id="only" aria-pressed="false">Изменённые <b id="count">0</b></button></div>
+  </div>
+  <div id="cards" role="group" aria-label="Выбор вида неба"></div>
+  <div id="empty" hidden>Подходящих сценариев нет.<button id="clear">Сбросить фильтры</button></div>
+ </section>
+ <section class="detail panel">
+  <div class="photo">
+   <img id="sky" alt="" fetchpriority="high">
+   <div class="pictureNav"><button id="picker"><span id="ordinal"></span><span class="mobile"> ▾</span></button>
+    <div><button id="back" aria-label="Предыдущий сценарий"><svg><use href="#prev"/></svg></button><button id="forward" aria-label="Следующий сценарий"><svg><use href="#next"/></svg></button></div>
+   </div>
+   <div class="caption">
+    <div><div id="rarity"></div><h2 id="name"></h2></div>
+    <a id="scene3d" href="game.html?air=1&amp;atlas=1"><svg><use href="#play"/></svg>В 3D</a>
+   </div>
+  </div>
+  <div class="settings">
+   <div class="desc"><span id="season"></span><span id="daytime"></span><span id="length"></span></div>
+   <p id="notes"></p>
+   <div class="scalehead"><label for="rate">Вес сценария</label><output id="value" for="rate"></output></div>
+   <input id="rate" type="range" min="0" max="200" step="5" value="100">
+   <div class="ticks"><span>Выкл.</span><span>Как в игре</span><span>Вдвое выше</span></div>
+   <div class="quick"><button data-v="0">Отключить</button><button data-v="25">¼ веса</button><button data-v="50">½ веса</button><button data-v="100">Обычный</button><button data-v="200">×2</button></div>
+   <button id="factor"><span id="effective"></span><svg><use href="#next"/></svg></button>
+   <details><summary>Как игра выбирает небо?</summary>
+    <p>Игра учитывает сезон, время суток, облачность и осадки. Затем делит вес группы между подходящими сценариями. Регуляторы меняют вес выбора, продолжительность остаётся прежней.</p>
+    <p>Сортировка «Частые в тесте» показывает число появлений за 48 игровых лет при исходных настройках. При изменении весов этот список сохраняет исходный порядок.</p>
+    <p>Вес сценария умножается на вес группы. При снижении остаток переходит базовому небу по погоде. Повышение увеличивает относительный шанс. Паузы между повторами и годовые ограничения сохраняются.</p>
+    <p>Ручной просмотр в 3D показывает даже отключённый сценарий. В игре изменения учитываются при очередном выборе, а отключённое явление плавно уходит.</p>
+   </details>
+  </div>
+ </section>
+ </div>
+ <footer><span id="saved" role="status"></span><button id="saveLink" hidden>Сохранить здесь</button><button id="undo" disabled>Отменить</button><button id="reset">Сбросить всё</button></footer>
+</main>
+<dialog id="groupDialog">
+ <div class="sheetHeading"><h2>Группы редкости</h2><button data-close aria-label="Закрыть"><svg><use href="#cross"/></svg></button></div>
+ <p>Настройка действует на всю группу сразу. Индивидуальные значения сохранятся.</p>
+ <div id="groupRows"></div>
+ <div class="choices"><button id="quiet">Спокойнее</button><button id="classic">Только базовое</button><button id="normal">Вернуть ×1</button></div>
+ <p>«Спокойнее» оставляет вес обычных сценариев и вдвое снижает вес остальных. «Только базовое» оставляет динамическое небо по текущей погоде без сценариев атласа.</p>
+ <button class="gold" data-close>Готово</button>
+</dialog>
+<dialog id="copyDialog"><div class="sheetHeading"><h2>Передать настройки</h2><button data-close aria-label="Закрыть"><svg><use href="#cross"/></svg></button></div>
+ <p>Ссылка откроет эту лабораторию с вашим набором весов. Её можно открыть и на другом устройстве.</p>
+ <input id="copyUrl" readonly aria-label="Ссылка с настройками"><button id="copy" class="gold">Скопировать ссылку</button></dialog>
+<div id="shade" hidden></div>
+<script>// Store only multipliers. Calendar, event history and timers belong to the game.
+window.SkyPreferences=(()=>{
+ const key='gayl.sky.weights.1';
+ const ids=Array.from({length:60},(_,i)=>String(i+1).padStart(2,'0'));
+ const keys=[...ids,'g0','g1','g2','g3','g4'];
+ const alphabet='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcde';
+ function clean(obj){
+  const out={};
+  for(const k of keys){
+   const n=obj?.[k];
+   if(Number.isInteger(n)&&n>=0&&n<=200&&n%5===0&&n!==100)out[k]=n;
+  }
+  return out;
+ }
+ function serial(obj){return JSON.stringify({version:1,rates:clean(obj)})}
+ function encode(obj){return keys.map(k=>alphabet[(obj[k]??100)/5]).join('')}
+ function decode(str){
+  if(typeof str!=='string'||str.length!==keys.length||[...str].some(c=>!alphabet.includes(c)))return null;
+  return clean(Object.fromEntries(keys.map((k,i)=>[k,5*alphabet.indexOf(str[i])])));
+ }
+ function fromLink(){return decode(new URLSearchParams(location.hash.slice(1)).get('sky1'))}
+ function read(){
+  try{const v=JSON.parse(localStorage.getItem(key));if(v?.version===1)return clean(v.rates)}catch{}
+  return {};
+ }
+ function save(obj){
+  try{localStorage.setItem(key,serial(obj));return true}catch{return false}
+ }
+ return {key,clean,read,save,serial,encode,decode,fromLink};
+})();
+</script>
+<script>(()=>{
+'use strict';
+const rows=[{"id": "01", "ru": "Безоблачное небо", "rarity": "О", "category": "Облака", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Чистый градиент, слабая дымка у горизонта, ясная погода"}, {"id": "02", "ru": "Редкие кучевые облака", "rarity": "О", "category": "Облака", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Небольшие разрозненные массы, светлые вершины, плоские основания"}, {"id": "03", "ru": "Одинокие облачные гиганты", "rarity": "Н", "category": "Облака", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Отдельные крупные развивающиеся кучевые облака, свободное небо"}, {"id": "04", "ru": "Перистые облака", "rarity": "О", "category": "Облака", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Тонкие высокие волокнистые полосы"}, {"id": "05", "ru": "Мелкие облачные островки", "rarity": "Н", "category": "Облака", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Группы перисто-кучевых облаков, без регулярной сетки"}, {"id": "06", "ru": "Летнее небо в дымке", "rarity": "О", "category": "Облака", "period": "День", "season": "Лето", "duration": [35, 150], "conditions": "Бледный горизонт, тёплый влажный или запылённый воздух"}, {"id": "07", "ru": "Крупные разрозненные облака", "rarity": "О", "category": "Облака", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Переменная облачность, широкие просветы"}, {"id": "08", "ru": "Многоуровневая облачность", "rarity": "О", "category": "Облака", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Разные высоты, масштабы и скорости слоёв"}, {"id": "09", "ru": "Облачные улицы", "rarity": "Н", "category": "Облака", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Вытянутые ряды кучевых облаков при подходящем ветре и конвекции"}, {"id": "10", "ru": "Солнечные лучи сквозь облака", "rarity": "Н", "category": "Облака", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Просветы, направленные лучи при достаточной дымке"}, {"id": "11", "ru": "Небо, разделённое фронтом", "rarity": "Н", "category": "Облака", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Ясная область и приближающаяся облачная масса"}, {"id": "12", "ru": "Бегущие облачные тени", "rarity": "О", "category": "Облака", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Тени на земле согласованы с облаками и солнцем"}, {"id": "13", "ru": "Светлая сплошная облачность", "rarity": "О", "category": "Пасмурно", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Мягкий слой stratus, рассеянный свет"}, {"id": "14", "ru": "Тяжёлые серые облака", "rarity": "О", "category": "Пасмурно", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Stratocumulus, выраженные тёмные основания"}, {"id": "15", "ru": "Низкие облака над лесом", "rarity": "Н", "category": "Пасмурно", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Низкий потолок облаков, влажность, связь с туманом"}, {"id": "16", "ru": "Одинокий просвет", "rarity": "Н", "category": "Пасмурно", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Локальное отверстие в облачном слое"}, {"id": "17", "ru": "Слоистое серое небо", "rarity": "О", "category": "Пасмурно", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Несколько серых планов, атмосферная перспектива"}, {"id": "18", "ru": "Рваные облака", "rarity": "Н", "category": "Пасмурно", "period": "День", "season": "Любой", "duration": [35, 150], "conditions": "Fractus при сильном ветре и влажной погоде"}, {"id": "19", "ru": "Дождь на горизонте", "rarity": "Н", "category": "Фронты", "period": "День", "season": "Без зимы", "duration": [35, 150], "conditions": "Видимые удалённые полосы осадков под облаками"}, {"id": "20", "ru": "Сплошное дождевое небо", "rarity": "О", "category": "Фронты", "period": "День", "season": "Без зимы", "duration": [35, 150], "conditions": "Nimbostratus, низкий контраст, длительные осадки"}, {"id": "21", "ru": "Грозовая башня", "rarity": "Р", "category": "Фронты", "period": "День", "season": "Без зимы", "duration": [10, 38], "conditions": "Cumulonimbus с вертикальным развитием и наковальней"}, {"id": "22", "ru": "Наступающий грозовой вал", "rarity": "Р", "category": "Фронты", "period": "День", "season": "Без зимы", "duration": [12, 40], "conditions": "Shelf cloud, приближение фронта"}, {"id": "23", "ru": "Гроза с внутренними вспышками", "rarity": "Р", "category": "Фронты", "period": "День", "season": "Без зимы", "duration": [12, 40], "conditions": "Освещение облачной массы молниями, синхронизация грома"}, {"id": "24", "ru": "Небо после грозы", "rarity": "Н", "category": "Фронты", "period": "День", "season": "Без зимы", "duration": [35, 150], "conditions": "Распад фронта, просветы, остаточные осадки"}, {"id": "25", "ru": "Нежно-розовый рассвет", "rarity": "О", "category": "Рассвет", "period": "Рассвет", "season": "Любой", "duration": [35, 150], "conditions": "Мягкие розовые освещённые облака"}, {"id": "26", "ru": "Золотые края облаков", "rarity": "О", "category": "Рассвет", "period": "Рассвет", "season": "Любой", "duration": [35, 150], "conditions": "Низкое солнце, тёплые края и холодные тени"}, {"id": "27", "ru": "Багровый рассвет", "rarity": "Р", "category": "Рассвет", "period": "Рассвет", "season": "Любой", "duration": [12, 40], "conditions": "Красные оттенки при подходящей оптической толщине атмосферы"}, {"id": "28", "ru": "Холодный голубой рассвет", "rarity": "О", "category": "Рассвет", "period": "Рассвет", "season": "Любой", "duration": [35, 150], "conditions": "Синий верх неба, бледный тёплый горизонт"}, {"id": "29", "ru": "Рассвет над морем тумана", "rarity": "Н", "category": "Рассвет", "period": "Рассвет", "season": "Любой", "duration": [35, 150], "conditions": "Низинный туман при подходящей влажности и рельефе"}, {"id": "30", "ru": "Лавандовый рассвет", "rarity": "Н", "category": "Рассвет", "period": "Рассвет", "season": "Любой", "duration": [35, 150], "conditions": "Приглушённые фиолетовые и розовые слои"}, {"id": "31", "ru": "Золотой закат", "rarity": "О", "category": "Закат", "period": "Закат", "season": "Любой", "duration": [35, 150], "conditions": "Тёплый направленный свет, холодные тени"}, {"id": "32", "ru": "Огненное небо", "rarity": "Р", "category": "Закат", "period": "Закат", "season": "Любой", "duration": [10, 38], "conditions": "Насыщенные красно-оранжевые облака, без клиппинга цвета"}, {"id": "33", "ru": "Персиковый закат", "rarity": "О", "category": "Закат", "period": "Закат", "season": "Любой", "duration": [35, 150], "conditions": "Мягкие пастельные слои"}, {"id": "34", "ru": "Фиолетовые облака", "rarity": "Н", "category": "Закат", "period": "Закат", "season": "Любой", "duration": [35, 150], "conditions": "Холодные облачные массы над тёплым горизонтом"}, {"id": "35", "ru": "Веер закатных лучей", "rarity": "Н", "category": "Закат", "period": "Закат", "season": "Любой", "duration": [35, 150], "conditions": "Лучи через облачные просветы при низком солнце"}, {"id": "36", "ru": "Последний свет после заката", "rarity": "О", "category": "Закат", "period": "Закат", "season": "Любой", "duration": [35, 150], "conditions": "Высокие облака ещё освещены, земля уже в сумерках"}, {"id": "37", "ru": "Чистое звёздное небо", "rarity": "О", "category": "Ночь", "period": "Ночь", "season": "Любой", "duration": [35, 150], "conditions": "Звёзды без городского засвета, ясная ночь"}, {"id": "38", "ru": "Млечный Путь", "rarity": "Н", "category": "Ночь", "period": "Ночь", "season": "Любой", "duration": [35, 150], "conditions": "Тёмная ясная ночь, слабая лунная засветка, сезонная видимость"}, {"id": "39", "ru": "Серебристые лунные облака", "rarity": "Н", "category": "Ночь", "period": "Ночь", "season": "Любой", "duration": [35, 150], "conditions": "Освещение облаков яркой луной"}, {"id": "40", "ru": "Месяц среди тонких облаков", "rarity": "О", "category": "Ночь", "period": "Ночь", "season": "Любой", "duration": [35, 150], "conditions": "Соответствующая фаза луны и тонкие облака"}, {"id": "41", "ru": "Луна за движущимися облаками", "rarity": "О", "category": "Ночь", "period": "Ночь", "season": "Любой", "duration": [35, 150], "conditions": "Непрерывное перекрытие луны облачной плотностью"}, {"id": "42", "ru": "Тёмная безлунная ночь", "rarity": "О", "category": "Ночь", "period": "Ночь", "season": "Любой", "duration": [35, 150], "conditions": "Луна отсутствует над горизонтом или не освещает сцену, плотные облака"}, {"id": "43", "ru": "Морозное ясное небо", "rarity": "О", "category": "Зима", "period": "День", "season": "Зима", "duration": [35, 150], "conditions": "Холодная ясная зимняя атмосфера"}, {"id": "44", "ru": "Белое снежное небо", "rarity": "О", "category": "Зима", "period": "День", "season": "Зима", "duration": [35, 150], "conditions": "Светлая сплошная зимняя облачность"}, {"id": "45", "ru": "Приближающийся снегопад", "rarity": "Н", "category": "Зима", "period": "День", "season": "Зима", "duration": [35, 150], "conditions": "Холодный фронт, удалённые снежные осадки"}, {"id": "46", "ru": "Бледный зимний закат", "rarity": "О", "category": "Зима", "period": "Закат", "season": "Зима", "duration": [35, 150], "conditions": "Низкое солнце, приглушённое золото"}, {"id": "47", "ru": "Морозный розовый рассвет", "rarity": "Н", "category": "Зима", "period": "Рассвет", "season": "Зима", "duration": [35, 150], "conditions": "Холодный воздух, пастельные облака"}, {"id": "48", "ru": "Серебряная зимняя ночь", "rarity": "Н", "category": "Зима", "period": "Ночь", "season": "Зима", "duration": [35, 150], "conditions": "Ясная ночь, яркая луна, отражение от снега при его наличии"}, {"id": "49", "ru": "Радуга", "rarity": "Р", "category": "Явления", "period": "День", "season": "Без зимы", "duration": [10, 38], "conditions": "Солнце позади наблюдателя, дождь впереди, корректная угловая геометрия"}, {"id": "50", "ru": "Двойная радуга", "rarity": "В", "category": "Явления", "period": "День", "season": "Без зимы", "duration": [4, 20], "conditions": "Вторичная дуга слабее, порядок цветов обратный"}, {"id": "51", "ru": "Солнечное гало", "rarity": "Р", "category": "Явления", "period": "День", "season": "Любой", "duration": [12, 40], "conditions": "Тонкие ледяные облака, кольцо около 22 градусов от солнца"}, {"id": "52", "ru": "Лунное гало", "rarity": "Р", "category": "Явления", "period": "Ночь", "season": "Любой", "duration": [12, 40], "conditions": "Яркая луна и ледяные облака, аналогичная геометрия"}, {"id": "53", "ru": "Mammatus", "rarity": "В", "category": "Явления", "period": "День", "season": "Любой", "duration": [4, 20], "conditions": "Мешковидные образования под подходящей облачной массой"}, {"id": "54", "ru": "Asperitas", "rarity": "В", "category": "Явления", "period": "День", "season": "Любой", "duration": [4, 20], "conditions": "Неровные волнообразные основания облаков"}, {"id": "55", "ru": "Серебристые облака", "rarity": "И", "category": "Явления", "period": "Сумерки", "season": "Лето", "duration": [4, 20], "conditions": "Высокие светящиеся облака в летних сумерках, подходящая широта и освещение"}, {"id": "56", "ru": "Северное сияние", "rarity": "И", "category": "Явления", "period": "Ночь", "season": "Любой", "duration": [10, 38], "conditions": "Исключительное геомагнитное событие для Англии, ясная тёмная ночь для наблюдения"}, {"id": "57", "ru": "Метеорный поток", "rarity": "И", "category": "Явления", "period": "Ночь", "season": "Любой", "duration": [4, 20], "conditions": "Сезонное астрономическое окно, тёмное небо, короткие отдельные метеоры"}, {"id": "58", "ru": "Лунное затмение", "rarity": "И", "category": "Явления", "period": "Ночь", "season": "Любой", "duration": [4, 20], "conditions": "Полнолуние и согласованная геометрия затмения, постепенные фазы"}, {"id": "59", "ru": "Радужные облака", "rarity": "В", "category": "Явления", "period": "День", "season": "Любой", "duration": [4, 20], "conditions": "Тонкие облака с подходящими каплями или кристаллами близко к солнцу"}, {"id": "60", "ru": "Волны Кельвина — Гельмгольца", "rarity": "И", "category": "Явления", "period": "День", "season": "Любой", "duration": [4, 20], "conditions": "Короткоживущие облачные гребни при подходящем сдвиге ветра"}], counts={"41": 569, "51": 115, "04": 330, "08": 441, "10": 1165, "24": 254, "01": 254, "07": 393, "05": 263, "33": 57, "52": 27, "39": 245, "13": 280, "09": 48, "59": 46, "03": 310, "19": 311, "20": 344, "15": 126, "32": 171, "36": 50, "26": 150, "02": 452, "25": 496, "42": 786, "35": 433, "54": 90, "14": 284, "31": 145, "17": 332, "16": 451, "49": 132, "44": 212, "37": 135, "27": 61, "43": 46, "12": 185, "40": 84, "11": 158, "34": 47, "28": 71, "29": 44, "50": 54, "06": 82, "53": 6, "30": 63, "47": 19, "48": 113, "18": 41, "45": 18, "46": 15, "38": 26, "22": 7, "21": 5, "23": 6, "60": 2, "55": 1, "57": 1};
+const tiers=['О','Н','Р','В','И'], titles=['Обычные','Необычные','Редкие','Очень редкие','Исключительные'];
+const prefs=window.SkyPreferences,$=id=>document.getElementById(id);
+const imagePath=id=>'https://ovanesbdoyan.github.io/gayl-game/builds/263ffd1b7b79/skies/'+id+'.jpg';
+const p=new URLSearchParams(location.search),embedded=window.parent!==window&&p.has('embed');
+const narrow=matchMedia('(max-width:780px)');
+let current=rows.find(r=>r.id===p.get('scene'))||rows[9];
+let temporary=!!prefs.fromLink(),local=true,rates=prefs.fromLink()||prefs.read();
+let changedOnly=false,historyStack=[],visible=[],sliding=false;
+const tier=r=>'g'+tiers.indexOf(r.rarity);
+const multiplier=k=>rates[k]??100;
+const total=r=>multiplier(r.id)*multiplier(tier(r))/10000;
+const affected=r=>multiplier(r.id)!==100||multiplier(tier(r))!==100;
+const fmt=x=>x===0?'Выкл.':'×'+x.toLocaleString('ru-RU',{maximumFractionDigits:4});
+const count=r=>counts[r.id]||0;
+function post(op){
+ if(embedded)window.parent.postMessage({op,rates,local:local&&!temporary},location.origin);
+}
+function syncLinks(){
+ const hash=local&&!temporary?'':'#sky1='+prefs.encode(rates);
+ $('playGame').href='game.html?stories=1'+hash;
+ $('weather').href='game.html?air=1'+hash;
+ $('scene3d').href='game.html?air=1&atlas=1&light=C&sky='+current.id+hash;
+ $('saveLink').hidden=!temporary;
+ $('saved').textContent=temporary?'Профиль по ссылке':local?'✓ Сохранено в браузере':'Только в этой вкладке';
+ if(!local)$('saved').textContent='Хранилище недоступно · сохраните ссылку';
+}
+function save(){
+ rates=prefs.clean(rates);
+ local=prefs.save(rates);
+ temporary=false;
+ const url=new URL(location.href);
+ url.hash=local?'':'sky1='+prefs.encode(rates);
+ if(url.href!==location.href)history.replaceState(null,'',url);
+ post('sky-change');
+}
+function change(next,continuous=false){
+ next=prefs.clean(next);
+ if(prefs.encode(next)===prefs.encode(rates))return;
+ if(!sliding){
+  historyStack.push(rates);
+  if(historyStack.length>50)historyStack.shift();
+ }
+ sliding=continuous;
+ rates=next;save();feedback();
+ if(changedOnly)filter();
+}
+const cards=new Map();
+for(const row of rows){
+ const item=document.createElement('button');
+ item.className='card';item.dataset.id=row.id;
+ item.innerHTML='<img loading="lazy" alt="" width="82" height="53"><span></span><em></em>';
+ item.querySelector('img').src=imagePath(row.id);
+ item.querySelector('img').onerror=e=>e.target.style.opacity=0;
+ item.onclick=()=>select(row);
+ cards.set(row.id,item);
+}
+for(const name of new Set(rows.map(r=>r.category)))$('cat').add(new Option(name,name));
+$('cat').add(new Option('Частые в тесте','rank'),1);
+const groupOptions=document.createElement('optgroup');groupOptions.label='По редкости';
+titles.forEach((title,i)=>groupOptions.append(new Option(title,'g'+i)));
+$('cat').append(groupOptions);
+function filter(){
+ const q=$('search').value.toLowerCase().replaceAll('ё','е').trim();
+ const key=$('cat').value;
+ visible=rows.filter(r=>(!q||(r.id+' '+r.ru).toLowerCase().replaceAll('ё','е').includes(q))&&
+  (!key||key==='rank'||r.category===key||tier(r)===key)&&(!changedOnly||affected(r)));
+ if(key==='rank')visible.sort((a,b)=>count(b)-count(a));
+ $('cards').replaceChildren(...visible.map(r=>{
+  const card=cards.get(r.id);
+  const text=card.querySelector('span');
+  text.textContent=r.ru;
+  const label=document.createElement('small');
+  label.textContent=key==='rank'?count(r)+' за 48 игровых лет':r.id+' · '+titles[tiers.indexOf(r.rarity)];
+  text.append(label);
+  return card;
+ }));
+ $('empty').hidden=visible.length>0;
+ $('only').setAttribute('aria-pressed',changedOnly);
+}
+function showList(value){
+ $('catalog').classList.toggle('open',value);
+ $('shade').hidden=!value;
+ document.body.style.overflow=value?'hidden':'';
+ $('picker').setAttribute('aria-expanded',value);
+ if(value)scrollToRow();
+}
+function scrollToRow(){
+ const card=cards.get(current.id),list=$('cards');
+ if(card.isConnected){
+  const b=card.getBoundingClientRect(),parent=list.getBoundingClientRect();
+  if(b.top<parent.top||b.bottom>parent.bottom)list.scrollTop+=b.top-parent.top-parent.height*.33;
+ }
+}
+function select(row){
+ current=row;
+ showList(false);
+ const u=new URL(location.href);u.searchParams.set('scene',row.id);history.replaceState(null,'',u);
+ $('name').textContent=row.ru;
+ $('sky').alt=row.ru;$('sky').src=imagePath(row.id);
+ $('ordinal').textContent='Сценарии · '+row.id+' / 60';
+ $('season').textContent=row.season==='Любой'?'Все сезоны':row.season;
+ $('daytime').textContent=row.period;
+ $('length').textContent=row.duration.join('–')+' игр. мин';
+ $('notes').textContent=row.conditions;
+ $('rarity').textContent=row.category+'  /  '+titles[tiers.indexOf(row.rarity)];
+ for(const r of rows)cards.get(r.id).setAttribute('aria-pressed',r===row);
+ if(!narrow.matches)scrollToRow();
+ feedback();
+}
+function step(direction){
+ const items=visible.length?visible:rows;
+ const n=items.indexOf(current);
+ select(items[n<0?(direction>0?0:items.length-1):(n+direction+items.length)%items.length]);
+}
+function setRange(el,k){
+ const v=multiplier(k);
+ el.value=v;el.style.setProperty('--pos',v/2+'%');
+ el.setAttribute('aria-valuetext',v?v+' % стандартного веса':'Отключено');
+}
+function bindRange(el,key){
+ el.addEventListener('input',()=>change({...rates,[key()]:Number(el.value)},true));
+ for(const event of ['change','blur','pointercancel','pointerup'])el.addEventListener(event,()=>sliding=false);
+}
+function feedback(){
+ const k=tier(current),v=multiplier(current.id),factor=multiplier(k);
+ $('value').textContent=fmt(v/100);
+ setRange($('rate'),current.id);
+ for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',Number(b.dataset.v)===v);
+ $('effective').textContent=(factor===0?'Группа выключена':titles[tiers.indexOf(current.rarity)]+' '+fmt(factor/100))+'   ·   Итоговый вес '+fmt(total(current));
+ for(let i=0;i<5;i++){
+  const id='g'+i;
+  setRange($(id),id);
+  $(id+'Out').textContent=fmt(multiplier(id)/100);
+  $(id).parentElement.classList.toggle('active',k===id);
+ }
+ for(const r of rows){
+  const badge=cards.get(r.id).querySelector('em');
+  badge.textContent=affected(r)?fmt(total(r)):'';
+  badge.classList.toggle('off',!total(r));
+ }
+ $('count').textContent=rows.filter(affected).length;
+ $('undo').disabled=!historyStack.length;
+ $('reset').disabled=!Object.keys(rates).length;
+ syncLinks();
+}
+for(let i=0;i<5;i++){
+ const id='g'+i,el=document.createElement('div');
+ el.innerHTML='<label for="'+id+'">'+titles[i]+'<output for="'+id+'" id="'+id+'Out"></output></label><input id="'+id+'" type="range" min="0" max="200" step="5">';
+ $('groupRows').append(el);
+ bindRange($(id),()=>id);
+}
+bindRange($('rate'),()=>current.id);
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>change({...rates,[current.id]:Number(b.dataset.v)});
+$('only').onclick=()=>{changedOnly=!changedOnly;filter()};
+$('search').oninput=$('cat').onchange=filter;
+$('clear').onclick=()=>{$('cat').value=$('search').value='';changedOnly=false;filter()};
+$('groups').onclick=$('factor').onclick=()=>$('groupDialog').showModal();
+$('quiet').onclick=()=>change({...rates,g0:100,g1:50,g2:50,g3:50,g4:50});
+$('classic').onclick=()=>change({...rates,g0:0,g1:0,g2:0,g3:0,g4:0});
+$('normal').onclick=()=>change({...rates,g0:100,g1:100,g2:100,g3:100,g4:100});
+$('reset').onclick=()=>change({});
+$('undo').onclick=()=>{if(!historyStack.length)return;rates=historyStack.pop();save();feedback();filter()};
+$('back').onclick=()=>step(-1);
+$('forward').onclick=()=>step(1);
+$('picker').onclick=()=>narrow.matches?showList(true):$('search').focus();
+$('closeList').onclick=$('shade').onclick=()=>showList(false);
+narrow.onchange=()=>showList(false);
+for(const el of document.querySelectorAll('[data-close]'))el.onclick=()=>el.closest('dialog').close();
+$('saveLink').onclick=()=>{save();feedback()};
+$('share').onclick=()=>{
+ const u=new URL('index.html',location.href);
+ u.searchParams.set('scene',current.id);u.hash='sky1='+prefs.encode(rates);
+ $('copyUrl').value=u.href;
+ $('copy').textContent='Скопировать ссылку';
+ $('copyDialog').showModal();
+};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('copyUrl').value);$('copy').textContent='Скопировано'}
+ catch{$('copyUrl').select();$('copy').textContent='Скопируйте выделенную ссылку'}
+};
+if(!temporary){try{localStorage.getItem(prefs.key)}catch{local=false}}
+if(embedded){
+ $('done').hidden=false;
+ $('playGame').hidden=$('weather').hidden=$('scene3d').hidden=true;
+ $('done').onclick=()=>post('sky-close');
+ $('welcome').textContent=p.get('scene')==='00'?'Сейчас в игре базовое небо по погоде.':'Изменения применяются при следующем выборе неба.';
+}
+addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]'))return;
+ if(e.key==='Escape'){
+  if(!$('shade').hidden)showList(false);
+  else if(embedded)post('sky-close');
+ }
+ if(['INPUT','SELECT'].includes(e.target.tagName))return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+});
+addEventListener('storage',e=>{if(!temporary&&e.key===prefs.key){rates=prefs.read();historyStack=[];feedback();filter()}});
+filter();select(current);
+})();
+</script>
+</body></html>

@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ru">
+<head><link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101918">
+<title>Инерция шкуры · Wolf Studio 127 · GAYL</title>
+<style>
+:root{color-scheme:dark;--night:#0b1212;--card:#131f1f;--line:#2b3a3a;--bright:#f4f5ef;--soft:#abbdba;--gold:#f6c681;--glow:#ffd599;--pine:#1c2c2b;--sage:#9fd2b3;--edge:14px;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--bright);-webkit-font-smoothing:antialiased}body,button,select{font-variant-numeric:tabular-nums}button,select,input,label.load{font:inherit;color:inherit;touch-action:manipulation}button,select,label.load{border:1px solid var(--line);border-radius:9px;background:var(--pine);min-height:38px;cursor:pointer}button,label.load{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;white-space:nowrap;font-weight:540}button:hover,select:hover,label.load:hover{background:#253b39}button,select,label.load{transition:background .14s,border .14s,color .14s}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,label.load:focus-within{outline:2px solid var(--gold);outline-offset:3px}button:disabled,select:disabled,.settings label:has(:disabled){opacity:.39;cursor:default}button[aria-pressed=true]{background:#3e3528;border-color:#9b7647;color:var(--glow)}select{padding:7px 26px 7px 10px;min-width:0;max-width:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='%23bbc8bf' stroke-width='1.6'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - 9px) center;appearance:none}svg{width:18px;height:18px;flex:none;vertical-align:middle;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;fill:none}input{accent-color:var(--gold)}[hidden]{display:none!important}h1,h2,p{margin:0}h1{font-size:clamp(22px,2.2vw,32px);line-height:1.18;letter-spacing:-.035em;font-weight:600}h2,summary{font-size:15px;font-weight:620}header{border-bottom:1px solid var(--line);background:#101918}.frame{max-width:1720px;margin:auto;padding-inline:clamp(14px,3.2vw,48px)}.rail,.brand,.row,.tools,.title,.phase,.bank,.readouts,.pair{display:flex;align-items:center}.rail,.title,.phase,.pair{justify-content:space-between;gap:12px}.rail{min-height:66px}.brand{gap:15px;font-size:16px;font-weight:590}.brand strong{color:var(--gold);letter-spacing:.25em;font-size:16px}.brand span{border-left:1px solid #41504e;padding-left:15px}.brand svg{color:var(--gold);width:32px;height:32px;stroke-width:1.4}.row,.tools{gap:7px}.ghost{background:transparent}.title{padding:22px 0 18px}.tag{color:var(--soft);font-size:12px;white-space:nowrap}.tag:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:7px;vertical-align:2px}.load input{width:1px;height:1px;position:absolute;opacity:0}.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(284px,23vw,342px);gap:18px;align-items:start;padding-bottom:22px}.player,.panel,.video{border:1px solid var(--line);border-radius:var(--edge);background:var(--card);min-width:0;overflow:hidden}.stage{position:relative;isolation:isolate;height:clamp(355px,calc(100svh - 326px),900px);background:#101b1b}.stage canvas{position:absolute;inset:0;display:block;outline:0;width:100%;height:100%}.loader{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#243533,#101a1a 78%);z-index:3;text-align:center}.loadbox{width:min(78%,310px)}.loadbox svg{color:var(--gold);width:54px;height:54px;stroke-width:1.2;margin-bottom:22px}.loadbox p{font-size:13px;color:var(--soft);margin-top:9px;overflow-wrap:anywhere}.bar{height:3px;background:#344642;border-radius:4px;overflow:hidden;margin-top:14px}#fill{height:100%;background:var(--gold);width:1%;transition:width .2s}.overlay{position:absolute;left:15px;top:15px;background:#0c1616d9;border:1px solid #ffffff20;border-radius:8px;padding:6px 10px;color:#f9f5e9;display:flex;align-items:center;gap:9px;font-size:13px;pointer-events:none}.overlay b{color:var(--gold)}.transport,.pad{padding:16px 18px}.phase strong{font-size:15px;font-weight:600}.phase time{color:var(--soft);font-size:13px}.phase time b{font-weight:550;color:var(--bright)}input[type=range]{width:100%;min-width:0;cursor:pointer;padding:0;margin:0;height:22px;display:block}.timeline{margin:5px 0 10px;position:relative}.ticks{position:absolute;inset:0 8px;pointer-events:none}.ticks i{position:absolute;width:1px;height:4px;top:0;background:#78908d;border-radius:1px}#scrub{appearance:none;background:transparent}#scrub::-webkit-slider-runnable-track{height:5px;background:linear-gradient(90deg,var(--gold) var(--pc,0%),#394947 var(--pc,0%));border-radius:6px}#scrub::-webkit-slider-thumb{appearance:none;margin-top:-5px;width:15px;height:15px;background:var(--glow);border-radius:50%;box-shadow:0 0 0 2px #111a1a}.tools{flex-wrap:wrap}.icon{width:38px;padding:0}.primary{background:var(--gold);color:#171e1c;border-color:transparent;font-weight:660;min-width:106px}.primary:hover{background:var(--glow)}.tools select#section{margin-left:auto}.rate{width:78px}.aside{display:grid;gap:13px}.bank{gap:6px;margin-top:13px}.bank button{flex:1;min-width:0}.bank.mode button{font-size:16px;font-weight:650}.bank.mode button[aria-pressed=true]{color:#1a211e;background:var(--gold);border-color:var(--gold)}.modeinfo{margin-top:13px;color:var(--soft);font-size:13px}.modeinfo b{color:var(--bright);display:block;font-weight:600;font-size:14px;margin-bottom:3px}.group+.group{border-top:1px solid var(--line)}.group label.pair{gap:10px;margin-top:10px;font-size:13px;color:var(--soft)}.pair select{width:62%;color:var(--bright);font-size:14px}.slider{display:grid;grid-template-columns:auto minmax(40px,1fr) 49px;gap:10px;align-items:center;margin-top:14px;font-size:13px;color:var(--soft)}output{color:var(--glow);text-align:right}.settings{min-width:0}.settings summary,.load{user-select:none}.settings summary{display:flex;align-items:center;gap:9px;cursor:pointer;padding:15px 18px;list-style:none}.settings summary::-webkit-details-marker{display:none}.settings summary:after{content:'';margin-left:auto;border-bottom:1.6px solid var(--soft);border-right:1.6px solid var(--soft);width:7px;height:7px;transform:rotate(45deg) translateY(-2px)}.settings[open] summary:after{transform:rotate(225deg)}.settings section{border-top:1px solid var(--line);padding:13px 18px 16px}.settings input[type=checkbox],.check input{width:16px;height:16px;margin:0;flex:none}.check{display:flex;gap:9px;align-items:center;cursor:pointer;font-size:13px;min-height:30px}.readouts{flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--soft);margin:10px 0}.readouts b{color:var(--bright);font-weight:600}.digits{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}.digits span{font-size:12px;color:var(--soft)}.digits i{display:inline-block;width:8px;height:8px;background:#425552;border-radius:50%;margin-right:6px}.digits .down i{background:var(--sage)}.hint{font-size:12px;color:var(--soft);padding:11px 3px}.diagTitle{font-size:12px;color:var(--soft);font-weight:540;margin-bottom:8px}.video{margin-top:14px}.video video{background:#060909;display:block;width:100%;max-height:50svh}.video .pad{font-size:13px}.error{color:#ffc29d;margin-top:9px}.wide{width:100%}.stack{min-width:0}.paired .stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(194px,27%);gap:12px;align-items:start}.paired .video{margin:0}.paired video{max-height:60svh}.paired .hint{display:none}.paired .stage{height:clamp(320px,40vw,680px)}.paired .video .pad{padding:11px}
+:root{--variable:#b2e2cf;--zone-neck:#54d9cb;--zone-nape:#f8c46d;--zone-chest:#ff8b76;--zone-side:#7caefb}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.rail{min-height:58px}
+.title{padding:19px 0 17px}
+.title h1{font-size:clamp(22px,2.15vw,30px)}
+.grid{grid-template-columns:minmax(0,1fr) clamp(310px,24.2vw,365px);gap:17px}
+.stage{height:clamp(370px,calc(100svh - 332px),1040px)}
+#retry{margin-top:14px}
+#canvas:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+#badge[data-mode="0"] b{color:var(--variable)}
+#speed{color:var(--sage);font-size:13px;font-weight:550;margin-left:auto}
+#phase{font-size:14px}
+#section{max-width:218px}
+.transport,.pad{padding:15px 17px}
+.ticks i{height:5px}
+.tools button,.tools select{min-height:40px}
+.tools select#section{width:min(35%,225px)}
+.snapshots{display:flex;align-items:center;justify-content:space-between;gap:9px;border-top:1px solid var(--line);padding:11px 17px;color:var(--soft);font-size:13px}
+.snapshots>div{display:grid;grid-template-columns:1fr 1fr 1.25fr 1.25fr;gap:6px;flex:1}
+.snapshots button{background:var(--pine);color:#e8eeea;font-size:13px;min-height:34px;padding:5px 6px}
+.snapshots button:hover,.snapshots button[aria-pressed=true]{background:#293c38;border-color:#669486;color:var(--variable)}
+kbd{display:inline-block;background:var(--card);border:1px solid #334342;border-radius:4px;color:#d6dfda;font:500 11px/1.5 system-ui;padding:1px 5px;min-width:20px;text-align:center}
+.aside{gap:12px;min-width:0}
+.settings summary svg{color:#b0c7c1}
+#modes,#views{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+#modes{margin-top:10px}
+#modes button{font-size:13px;font-weight:600;gap:8px;padding:9px 4px}
+#modes button b{display:grid;place-items:center;font-size:12px;line-height:1;width:22px;height:22px;background:#ffffff18;border-radius:5px}
+#modes button[aria-pressed=true] b{background:#302719;color:var(--gold)}
+#modes [data-mode="0"][aria-pressed=true]{background:var(--variable);border-color:var(--variable)}
+#modes [data-mode="0"][aria-pressed=true] b{background:#18302a;color:var(--variable)}
+#views{margin-top:7px;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:4px}
+#views button{min-height:36px;font-size:12px;padding:5px 3px}
+#views button[aria-pressed=true]{background:#243933;border-color:#608c7f;color:var(--variable)}
+#defaults{display:flex;gap:5px;min-height:30px;font-size:12px;background:transparent;color:var(--soft);padding:4px 6px;border:1px solid transparent}
+#defaults:hover{color:var(--gold);border-color:var(--line)}
+#defaults svg{width:15px;height:15px}
+.params{padding-top:10px;background:#132020}
+.params label{display:grid;gap:0 8px;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-top:8px;font-size:13px;color:#e1e8e3;cursor:pointer}
+.params input{grid-column:1/-1;min-height:24px;appearance:none;outline-offset:0;border:0;background:transparent;touch-action:pan-y}
+.params input::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(to right,var(--gold) var(--pc,50%),#445451 var(--pc,50%))}
+.params input::-moz-range-track{height:4px;border-radius:3px;background:linear-gradient(to right,var(--gold) var(--pc,50%),#445451 var(--pc,50%))}
+.params input::-webkit-slider-thumb{width:15px;height:15px;margin-top:-5.5px;appearance:none;background:var(--glow);border:2px solid var(--card);border-radius:50%;box-shadow:0 0 0 1px var(--gold)}
+.params input::-moz-range-thumb{width:13px;height:13px;background:var(--glow);border:2px solid var(--card);border-radius:50%;box-shadow:0 0 0 1px var(--gold)}
+.params p,.zone-note,.perf-note{color:var(--soft);font-size:12px;line-height:1.4;margin-top:7px}
+.params p{margin-top:9px}
+.params[data-inactive=true] label{opacity:.78}
+.params[data-inactive=true] output{color:#d6dfda}
+.params[data-inactive=true] input{filter:saturate(.15)}
+.params label:focus-within,.params label:hover{opacity:1}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:10px 17px;margin-top:10px}
+.zones>span{display:flex;align-items:center;gap:6px;font-size:12px;color:#c3d5cf}
+.zones>span::before{content:'';width:8px;height:8px;background:var(--zone);border-radius:3px;flex:none}
+.zones b{margin-left:auto;font-size:14px;line-height:1.25;color:var(--bright);font-weight:550}
+.unit{font-weight:450;font-size:13px;color:var(--soft)}
+#mask{font-size:12px;min-height:30px;padding:3px 10px}
+.zone-group{padding-top:10px}
+.readouts{display:grid;grid-template-columns:1fr 1fr}
+#scene .pair:first-child{margin-top:0}
+#scene .slider{grid-template-columns:auto minmax(46px,1fr) 53px}
+@media(max-width:1150px){
+ .grid{gap:12px}.frame{padding-inline:16px}.tools{gap:5px}
+ .transport,.pad{padding:13px 14px}.params,.zone-group{padding-top:10px}.snapshots{padding:10px 14px}
+ .paired .stack{display:block}.paired .video{margin-top:14px}.paired .stage{height:clamp(310px,50vw,640px)}
+}
+@media(max-width:920px){
+ .grid{grid-template-columns:1fr}
+ .stage{height:clamp(282px,55vw,600px)}
+ .aside{grid-template-columns:1fr 1fr;align-items:start}.aside>.panel:first-child{grid-row:span 3}
+ .settings{grid-column:2}
+ .hint{display:none}.title{padding:14px 0}.rail{min-height:54px}
+ .paired .stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,27%)}.paired .video{margin:0}
+}
+@media(max-width:660px){
+ .frame{padding-inline:10px}.aside{grid-template-columns:1fr}.settings{grid-column:auto}
+ .brand{gap:8px;font-size:14px}.brand strong{font-size:13px;letter-spacing:.17em}.brand span{padding-left:8px}.brand svg{width:24px;height:24px}
+ .rail .load{font-size:12px;padding:6px 9px;gap:5px;min-height:34px}.load svg{width:15px}
+ .rail{min-height:50px}.title{padding:12px 2px}.title h1{font-size:21px}.title .tag{font-size:11px}.tag:before{display:none}
+ .stage{height:clamp(222px,68vw,390px)}.overlay{left:9px;top:9px;padding:4px 7px;font-size:12px}
+ .transport{padding:11px}.phase{gap:6px}.phase time,#phase,#speed{font-size:12px}
+ .tools{display:grid;grid-template-columns:1fr repeat(3,38px) 74px;gap:6px}
+ .tools select#section{width:100%;max-width:none;grid-column:1/-1;min-width:0}
+ .primary{min-width:0;padding:6px}.tools .rate{width:100%}.tools button,.tools select,#modes button,#views button,.pair select{min-height:42px}
+ .timeline{margin:3px 0 7px}.snapshots{padding:9px 11px}.snapshots>span{display:none}.snapshots>div{gap:4px}
+ .snapshots button{font-size:12px;min-height:38px;padding:5px 2px}
+ .params label{margin-top:8px}.params input{min-height:30px}
+ .paired .stack{display:block}.paired .video{margin-top:12px}.paired .stage{height:clamp(222px,68vw,390px)}.paired video{max-height:36svh}
+ .group.pad:first-child{padding-top:12px}.group.pad:first-child h2{font-size:14px}
+}
+@media(max-width:380px){#speed{display:none}.tools{grid-template-columns:1fr repeat(3,34px) 68px;gap:4px}.tools .icon{width:34px}.tools select{padding-right:16px;background-position:right 4px center;padding-left:5px}.brand svg{display:none}.primary{font-size:13px;gap:4px}.title h1{font-size:19px}.params label{font-size:12px}.snapshots button{font-size:11px}}
+@media(orientation:landscape) and (max-height:540px) and (min-width:661px){
+ header,.title,.hint{display:none}
+ .frame{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+ .grid{grid-template-columns:minmax(0,1fr) clamp(250px,33vw,302px);padding-top:6px;gap:7px}
+ .stage{height:max(165px,calc(100svh - 178px))}
+ .stack{position:sticky;top:6px}
+ .aside{grid-template-columns:1fr;gap:8px}.settings{grid-column:auto}.aside>.panel:first-child{grid-row:auto}
+ .group.pad{padding:8px 10px}
+ .params label{margin-top:3px;font-size:12px}.params input{min-height:22px}
+ .tools .icon{width:34px}.tools .primary{min-width:34px;padding-inline:8px}.primary span{display:none}
+ .transport{padding:7px 10px}.timeline{margin:2px 0 6px}.snapshots{padding:7px 10px}.snapshots>span{display:none}
+ .snapshots button,#views button{font-size:12px;min-height:34px}
+ .tools select#section{width:100%}#modes button{font-size:12px;gap:5px}
+ .group.pad:first-child h2{display:none}#modes{margin-top:0}
+}
+@media(min-width:921px) and (min-height:645px){.stack{position:sticky;top:8px}}
+
+@media(orientation:landscape) and (max-height:540px) and (min-width:661px){
+ .tools{display:grid;grid-template-columns:repeat(4,34px) 70px minmax(0,1fr)}
+ .tools .rate {width:100%}
+ .tools select{padding-left:7px;padding-right:19px;background-position:right 4px center}
+ #phase,#speed,.phase time{font-size:12px}
+}
+@media(max-width:920px) and (orientation:portrait){
+ :root{--p-height:min(43svh,55vw,600px);scroll-padding-top:calc(var(--p-height) + 12px)}
+ .grid:not(.paired){display:block}
+ .grid:not(.paired) .stack,.grid:not(.paired) .player{display:contents}
+ .grid:not(.paired) .stage{position:sticky;top:0;z-index:2;height:var(--p-height);border-radius:var(--edge) var(--edge) 0 0;overflow:hidden;box-shadow:0 -6px 0 6px var(--night)}
+ .grid:not(.paired) .transport,.grid:not(.paired) .snapshots{background:var(--card);border-inline:1px solid var(--line)}
+ .grid:not(.paired) .snapshots{border-bottom:1px solid var(--line);border-radius:0 0 var(--edge) var(--edge);margin-bottom:12px}
+}
+@media(max-width:660px) and (orientation:portrait){
+ :root{--p-height:min(43svh,68vw,390px)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 36 36"><path d="m3 3 11 7 4-1 4 1 11-7-2 13-6 10-7 7-7-7-6-10L3 3Zm2 13 9 5 4 12 4-12 9-5M9 9l4 7m14-7-4 7m-8 11h6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 14 8-14 8z"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path fill="currentColor" d="m4 5 11 7-11 7Z"/><path stroke-width="2.5" d="M19 5v14"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+<symbol id="loop" viewBox="0 0 24 24"><path d="m14 2 4 4-4 4m4-4H8a5 5 0 0 0-5 5m7 11-4-4 4-4m-4 4h10a5 5 0 0 0 5-5"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><path d="m16 10 6-4v12l-6-4"/><rect x="2" y="5" width="14" height="14" rx="3"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></symbol>
+<symbol id="trace" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<header><div class="frame rail">
+<div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><strong>GAYL</strong><span>Wolf Studio</span></div>
+<label class="load ghost"><svg aria-hidden="true"><use href="#video"/></svg>Своё видео<input type="file" id="reference" accept="video/*" aria-label="Открыть видео с устройства"></label>
+</div></header>
+<main class="frame">
+<div class="title"><h1>Инерция шкуры</h1><span class="tag">Эксперимент 127</span></div>
+<div class="grid" id="grid"><div class="stack">
+<div class="player">
+<div class="stage" id="stage">
+<canvas id="canvas" tabindex="0" aria-label="Волк GAYL. Клавиши A и B меняют вариант на текущем кадре.">Для просмотра нужен WebGL 2.</canvas>
+<div class="overlay" id="badge" hidden><b id="badgeBuild">B</b><span id="badgeName">С инерцией</span></div>
+<div class="loader" id="loader"><div class="loadbox" role="status"><svg aria-hidden="true"><use href="#mark"/></svg><h2 id="loading">Загружаем волка</h2><div class="bar"><div id="fill"></div></div><p id="progress">Подготовка сцены</p><button hidden id="retry">Попробовать ещё раз</button></div></div>
+</div>
+<div class="transport">
+<div class="phase"><strong id="phase">Взгляд</strong><span id="speed">0,0 м/с</span><time><b id="time">0,00</b> / <span id="end">—</span> с</time></div>
+<div class="timeline"><input type="range" aria-label="Время эпизода" id="scrub" min="0" max="12.60" value="0" step=".001" disabled><span class="ticks" id="ticks" aria-hidden="true"></span></div>
+<div class="tools">
+<button class="primary" id="pause" aria-label="Пауза"><svg aria-hidden="true"><use href="#pauseIcon"/></svg><span>Пауза</span></button>
+<button class="icon" id="step" title="На кадр вперёд" aria-label="На кадр вперёд"><svg><use href="#next"/></svg></button>
+<button class="icon" id="reset" title="В начало" aria-label="В начало"><svg><use href="#back"/></svg></button>
+<button class="icon" id="repeat" aria-pressed="true" title="Повторять" aria-label="Повторять"><svg><use href="#loop"/></svg></button>
+<select id="rate" class="rate" aria-label="Скорость воспроизведения"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select>
+<select id="section" aria-label="Выбор действия для повтора" title="Выбери действие для повтора"><option value="-1">Весь эпизод</option></select>
+
+</div></div>
+<div class="snapshots"><span>Кадр для сравнения</span><div role="group" aria-label="Остановиться на кадре для сравнения"><button aria-pressed="false" title="Остановить на кадре · Рысь">Рысь</button>
+<button aria-pressed="false" title="Остановить на кадре · Галоп">Галоп</button>
+<button aria-pressed="false" title="Остановить на кадре · Разворот">Разворот</button>
+<button aria-pressed="false" title="Остановить на кадре · Остановка">Остановка</button></div></div>
+</div>
+<section id="videoPanel" class="video" hidden><div class="pad pair"><h2>Референс</h2><button class="icon ghost" id="closeVideo" aria-label="Закрыть видео"><svg><use href="#close"/></svg></button></div><video id="local" playsinline controls muted preload="metadata"></video><div class="pad"><p>Только на этом устройстве. Видео и волк воспроизводятся независимо.</p><p class="error" id="videoError" hidden>Браузер не декодировал файл. Попробуй MP4 с H.264.</p></div></section>
+<p class="hint"><kbd>Пробел</kbd> Пауза &nbsp; <kbd>→</kbd> Один кадр &nbsp; <kbd>R</kbd> В начало &nbsp; <kbd>A</kbd> <kbd>B</kbd> Версия &nbsp; <kbd>Tab</kbd> Сравнить на паузе &nbsp; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> Ракурс</p>
+</div>
+<aside class="aside">
+<section class="panel">
+<div class="group pad">
+<h2 id="modeText">Сравнение на одном кадре</h2>
+<div id="modes" class="bank mode" role="group" aria-label="Вариант движения">
+<button data-mode="0" aria-pressed="false" aria-keyshortcuts="A"><b>A</b> Игра 126</button>
+<button data-mode="3" aria-pressed="true" aria-keyshortcuts="B"><b>B</b> С инерцией</button>
+</div>
+<div id="views" class="bank" role="group" aria-label="Камера">
+<button data-view="4" aria-pressed="true" aria-keyshortcuts="1" title="Шея и плечи крупным планом (1)">Крупно</button>
+<button data-view="1" aria-pressed="false" aria-keyshortcuts="2" title="Игровая дистанция · 4,8 м (2)">В игре</button>
+<button data-view="0" aria-pressed="false" aria-keyshortcuts="3" title="В полный рост сбоку (3)">Сбоку</button>
+<button data-view="2" aria-pressed="false" aria-keyshortcuts="4" title="Вид сзади (4)">Сзади</button>
+</div>
+</div>
+<div class="group pad params" id="params">
+<div class="pair"><h2>Отклик тканей</h2><button id="defaults" title="Сбросить все четыре параметра варианта B"><svg aria-hidden="true"><use href="#back"/></svg>Сбросить</button></div>
+<label for="amplitude">Амплитуда<output id="amplitudeOut" for="amplitude">1,00×</output><input id="amplitude" type="range" min="0" max="2" step=".05" value="1"></label>
+<label for="stiffness">Жёсткость<output id="stiffnessOut" for="stiffness">1,00×</output><input id="stiffness" type="range" min=".5" max="2" step=".05" value="1"></label>
+<label for="damping">Затухание<output id="dampingOut" for="damping">1,00×</output><input id="damping" type="range" min=".5" max="2" step=".05" value="1"></label>
+<label for="sensitivity">Чувствительность к ускорению<output id="sensitivityOut" for="sensitivity">1,00×</output><input id="sensitivity" type="range" min="0" max="2" step=".05" value="1"></label>
+<p id="modeHint">Выбери кадр под сценой и переключай A и B.</p>
+</div>
+<div class="group pad zone-group">
+<div class="pair"><h2>Смещение <span class="unit">· мм</span></h2><button id="mask" aria-pressed="false" title="Показать цветные маски зон на волке">Маски зон</button></div>
+<div class="zones">
+<span style="--zone:var(--zone-neck)">Шея <b id="hideNeck">—</b></span>
+<span style="--zone:var(--zone-nape)">Загривок <b id="hideNape">—</b></span>
+<span style="--zone:var(--zone-chest)">Грудь <b id="hideChest">—</b></span>
+<span style="--zone:var(--zone-side)">Бока <b id="hideSide">—</b></span>
+</div>
+<p class="zone-note">Показаны смещения до применения масок. Для боков берётся большее из двух.</p>
+</div>
+</section>
+<details class="panel settings" id="scene"><summary><svg aria-hidden="true"><use href="#tune"/></svg>Камера и сцена</summary>
+<section class="group">
+<label class="pair">Камера<select id="view"><option value="4" selected>Крупный план</option><option value="1">Игровая · 4,8 м</option><option value="5">Обзор · 20 м</option><option value="0">Сбоку</option><option value="2">Сзади</option><option value="3">Сверху</option></select></label>
+<label class="slider">Масштаб<input id="zoom" type="range" min=".7" max="1.5" value="1" step=".05"><output id="zoomOut" for="zoom">1×</output></label>
+<label class="pair">Поверхность<select id="ground"><option value="0">Ровная</option><option value="1">Склон</option><option value="2">Низкий камень</option></select></label>
+<label class="pair">Материал<select id="material"><option value="0">Обычный</option><option value="1">Матовый</option><option value="2">Силуэт</option><option value="3">Маски зон</option></select></label>
+<label class="slider">Ветер<input type="range" id="breeze" min="0" max="6" value="0" step=".1"><output for="breeze" id="breezeOut">Штиль</output></label>
+<label class="slider">Азимут<input type="range" id="direction" min="0" max="360" value="0" step="5"><output for="direction" id="directionOut">0°</output></label>
+</section></details>
+<details class="panel settings" id="diagnostics"><summary><svg aria-hidden="true"><use href="#trace"/></svg>Диагностика</summary>
+<section>
+<label class="check"><input id="debug" type="checkbox">Опоры и траектории</label>
+<div class="readouts">
+<span>Частота <b id="fps">—</b> FPS</span><span>Шаг <b id="us">—</b> мс</span>
+<span>Инерция <b id="hideUs">—</b> мкс</span>
+</div>
+<p class="perf-note">Замер скриптов за последний шаг без учёта отрисовки.</p>
+<h3 class="diagTitle">Опорные лапы</h3>
+<div class="digits"><span><i></i>Передняя левая</span><span><i></i>Передняя правая</span><span><i></i>Задняя левая</span><span><i></i>Задняя правая</span></div>
+</section></details>
+</aside></div></main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const phases=['Взгляд','Шаг','Рысь','Галоп','Разворот и торможение','Остановка','Покой'];
+phases.forEach((label,i)=>$('section').add(new Option(label,String(i))));
+const cuts=[0,1.35,3.75,5.85,8.25,10.45,11.20,12.60];
+for(const sec of cuts.slice(1,-1)){
+ const tick=document.createElement('i');
+ tick.style.left=(100*sec/cuts[cuts.length-1])+'%';
+ $('ticks').append(tick);
+}
+const feet=[...document.querySelectorAll('.digits span')];
+let mode=-1,paused=false,scrub=false,loaded=false,localUrl='',timer=0;
+const buttons=[...$('modes').querySelectorAll('button')];
+const num=(v,n=2)=>Number.isFinite(Number(v))?Number(v).toFixed(n).replace('.',','):'—';
+const send=change=>{
+ let next={};
+ try{next=JSON.parse(window.wolf.request||'{}')}catch{}
+
+ if(change.reset||change.step||'seek' in change||'section' in change){
+  for(const key of ['reset','step','seek'])delete next[key];
+ }
+ window.wolf.request=JSON.stringify(Object.assign(next,change));
+};
+const modes={0:{key:'A',name:'Игра 126'},3:{key:'B',name:'С инерцией'}};
+const parameters=['amplitude','stiffness','damping','sensitivity'];
+const zoneFields=['hideNeck','hideNape','hideChest','hideSide'];
+const marks=[...document.querySelectorAll('.snapshots button')];
+const frames=[340,387,520,649];
+function displayParameter(id){
+ const target=$(id),value=+target.value;
+ const formatted=num(value,2)+'×';
+ target.style.setProperty('--pc',100*(value-target.min)/(target.max-target.min)+'%');
+ target.setAttribute('aria-valuetext',formatted);
+ $(id+'Out').textContent=formatted;
+}
+function settings(){
+ const values={mode:3};
+ for(const id of parameters)values[id]=+$(id).value;
+ send(values);
+}
+for(const id of parameters){
+ displayParameter(id);
+ $(id).oninput=()=>{displayParameter(id);settings()};
+}
+$('defaults').onclick=()=>{
+ for(const id of parameters){$(id).value=1;displayParameter(id)}
+ settings();
+};
+let lastMaterial=0;
+function applyMaterial(id){
+ if(id!==3)lastMaterial=id;
+ $('material').value=String(id);
+ $('mask').setAttribute('aria-pressed',String(id===3));
+ send({material:id});
+}
+$('mask').onclick=()=>applyMaterial(+$('material').value===3?lastMaterial:3);
+$('material').onchange=()=>applyMaterial(+$('material').value);
+function pauseAt(t){
+ clearTimeout(timer);
+ $('section').value='-1';
+ displayPause(true);
+ send({pause:true,section:-1,seek:t});
+}
+marks.forEach((btn,i)=>btn.onclick=()=>pauseAt(frames[i]/60));
+function showHide(s){
+ for(const key of zoneFields)$(key).textContent=num(s[key],2);
+ const f=Math.round(s.time*60);
+ for(let i=0;i<marks.length;i++){
+  const state=String(!!s.pause&&f===frames[i]);
+  if(marks[i].getAttribute('aria-pressed')!==state)marks[i].setAttribute('aria-pressed',state);
+ }
+}
+function displayMode(index){
+ if(mode===index||!modes[index])return;
+ mode=index;
+ buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.mode===index)));
+ $('badgeBuild').textContent=modes[index].key;
+ $('badgeName').textContent=modes[index].name;
+ $('badge').dataset.mode=String(index);
+ $('params').dataset.inactive=String(index===0);
+ $('modeHint').textContent=index===0?'Изменение настроек включит вариант B.':'Выбери кадр под сценой и переключай A и B.';
+}
+function compare(index){
+ if(mode===index&&!window.wolf.request)return;
+ send(paused?{mode:index,pause:true}:{mode:index});
+}
+buttons.forEach(btn=>btn.onclick=e=>{
+ compare(+btn.dataset.mode);
+ if(paused&&e.detail>0&&matchMedia('(pointer:fine)').matches)$('canvas').focus({preventScroll:true});
+});
+function displayPause(value){
+ paused=!!value;
+ $('pause').querySelector('use').setAttribute('href',paused?'#play':'#pauseIcon');
+ $('pause').querySelector('span').textContent=paused?'Пуск':'Пауза';
+ $('pause').setAttribute('aria-label',paused?'Пуск':'Пауза');
+}
+for(const [id,fmt] of [
+ ['zoom',v=>num(v,2)+'×'],
+ ['breeze',v=>v?num(v,1)+' м/с':'Штиль'],
+ ['direction',v=>v+'°']
+]){
+ $(id).oninput=()=>{
+  const value=+$(id).value;
+  $(id+'Out').textContent=fmt(value);
+  if(id==='zoom'){
+   const distance=num(4.8/value,1);
+   $('view').querySelector('option[value="1"]').textContent='Игровая · '+distance+' м';
+   $('view').querySelector('option[value="5"]').textContent='Обзор · '+num(20/value,1)+' м';
+   document.querySelector('[data-view="1"]').title='Игровая дистанция · '+distance+' м (2)';
+   send({zoom:value});
+  }
+ };
+ if(id!=='zoom')$(id).onchange=()=>send({[id]:+$(id).value});
+}
+function showTime(v,duration){
+ const t=$('scrub');
+ $('ticks').hidden=Math.abs(duration-12.60)>.01;
+ t.max=duration;t.value=v;t.style.setProperty('--pc',(duration>0?100*v/duration:0)+'%');
+ $('time').textContent=num(v);$('end').textContent=num(duration);
+}
+function playback(){
+ displayPause(!paused);send({pause:paused});
+ if(paused&&matchMedia('(pointer:fine)').matches)$('canvas').focus({preventScroll:true});
+}
+function frame(){displayPause(true);send({pause:true,step:true})}
+$('pause').onclick=playback;
+$('step').onclick=frame;
+$('reset').onclick=()=>send({reset:true});
+$('repeat').onclick=()=>{
+ const el=$('repeat'),repeat=el.getAttribute('aria-pressed')!=='true';
+ el.setAttribute('aria-pressed',String(repeat));send({repeat});
+};
+const views=[...$('views').querySelectorAll('button')];
+let activeView=4;
+function displayView(id){
+ if(activeView===id)return;
+ activeView=id;
+ $('view').value=String(id);
+ views.forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.view===id)));
+}
+function selectView(id){
+ displayView(id);
+ send({view:id});
+}
+views.forEach(btn=>btn.onclick=()=>selectView(+btn.dataset.view));
+$('view').onchange=()=>selectView(+$('view').value);
+for(const k of ['rate','section','ground'])$(k).onchange=()=>send({[k]:+$(k).value});
+for(const k of ['debug'])$(k).onchange=()=>send({[k]:$(k).checked});
+$('scrub').onpointerdown=()=>{scrub=true};
+$('scrub').oninput=()=>{
+ const v=+$('scrub').value;
+ showTime(v,+$('scrub').max);displayPause(true);
+ clearTimeout(timer);timer=setTimeout(()=>pauseAt(v),50);
+};
+$('scrub').onchange=()=>{
+ clearTimeout(timer);scrub=false;
+ pauseAt(+$('scrub').value);
+};
+window.addEventListener('pointerup',()=>{scrub=false});
+window.addEventListener('pointercancel',()=>{scrub=false});
+window.addEventListener('keydown',ev=>{
+ if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.target.closest('select,video,summary'))return;
+ if(ev.target.closest('input')&&!['KeyA','KeyB'].includes(ev.code))return;
+ if(ev.repeat&&ev.code!=='ArrowRight')return;
+ if(ev.code==='Space'&&!ev.target.closest('button'))playback();
+ else if(ev.code==='ArrowRight')frame();
+ else if(ev.code==='KeyR')$('reset').click();
+ else if(ev.code==='KeyA')compare(0);
+ else if(ev.code==='KeyB')compare(3);
+ else if(/^Digit[1234]$/.test(ev.code))views[Number(ev.code.at(-1))-1].click();
+ else if(ev.code==='Tab'&&paused&&!ev.shiftKey&&(ev.target===$('canvas')||ev.target===document.body))compare(mode===3?0:3);
+ else if(ev.code==='Escape'&&ev.target===$('canvas'))$('pause').focus({preventScroll:true});
+ else return;
+ ev.preventDefault();ev.stopPropagation();
+},true);
+function releaseVideo(){
+ const vid=$('local');vid.pause();vid.removeAttribute('src');vid.load();
+ if(localUrl)URL.revokeObjectURL(localUrl);localUrl='';
+ $('reference').value='';$('grid').classList.remove('paired');$('videoPanel').hidden=true;
+}
+$('reference').onchange=()=>{
+ const file=$('reference').files[0];if(!file)return;
+ releaseVideo();localUrl=URL.createObjectURL(file);
+ $('videoError').hidden=true;$('local').src=localUrl;
+ $('grid').classList.add('paired');$('videoPanel').hidden=false;
+};
+$('local').onerror=()=>{if(localUrl)$('videoError').hidden=false};
+$('closeVideo').onclick=releaseVideo;
+displayMode(3);
+window.wolf={
+ request:'',
+ sync(text){
+  const s=typeof text==='string'?JSON.parse(text):text;
+  if(!s)return;
+  window.lastPose=s;
+  if(s.view!=null&&!window.wolf.request)displayView(+s.view);
+  $('speed').textContent=num(s.speed,1)+' м/с';
+  if(!loaded){loaded=true;$('loader').hidden=true;$('badge').hidden=false;$('scrub').disabled=false}
+  if(mode!==s.mode&&!window.wolf.request)displayMode(+s.mode);
+  showHide(s);
+  if(!window.wolf.request&&!scrub&&paused!==s.pause)displayPause(s.pause);
+  if(!window.wolf.request&&!scrub&&s.duration>0)showTime(s.time,s.duration);
+  $('phase').textContent=phases[s.phase]||'Эпизод';
+  if(!$('diagnostics').open)return;
+  $('fps').textContent=num(s.fps,0);$('us').textContent=num(s.us/1000,3);
+  $('hideUs').textContent=num(s.hideUs,0);
+  feet.forEach((el,i)=>el.classList.toggle('down',!!s.feet?.[i]));
+ }
+};
+$('diagnostics').ontoggle=()=>{if($('diagnostics').open&&window.lastPose)window.wolf.sync(window.lastPose)};
+let progress=0;
+window.gaylProgress=(bytes,total)=>{
+ if(loaded)return;
+ if(total>0)progress=Math.max(progress,Math.min(100,100*bytes/total));
+ $('fill').style.width=progress+'%';
+ $('progress').textContent=progress>=99.9?'Подготовка сцены':Math.floor(progress)+'%';
+};
+window.addEventListener('error',e=>{
+ if(e.target?.tagName==='SCRIPT')window.gaylFailure('Не удалось загрузить файлы лаборатории.');
+},true);
+window.gaylFailure=error=>{
+ $('loader').hidden=false;$('loading').textContent='Не удалось открыть сцену';
+ $('progress').textContent=String(error?.message||error||'Проверь соединение и обнови страницу.').slice(0,280);
+ $('retry').hidden=false;$('fill').style.width=0;
+};
+$('retry').onclick=()=>location.reload();
+const canvas=$('canvas'),stage=$('stage');
+function resize(){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ if(!w||!h)return;
+ const scale=Math.min(window.devicePixelRatio||1,1920/w,1080/h);
+ const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
+ if(canvas.width!==width)canvas.width=width;
+ if(canvas.height!==height)canvas.height=height;
+}
+resize();
+if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
+window.addEventListener('resize',resize);
+})();
+</script>
+<script src="../7b44e363bde8/fflate.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,32 @@
+{
+ "version": 153,
+ "previous": "b0f3ad4554ea",
+ "html": "566eef1d05a717a5711a9afc1165e4d1ea45785c1cf05eb62034f93bbd7218b8",
+ "files": {
+  "flora-bcc131c6ab53a4079b366bab.bin": "e6afbbfac87ab6c32c9e84d2895964e3583076b2d855b7285643ec26e0172f12",
+  "flora-80f9b03863a23a700a49e5fd.bin": "8e5ec2740795573086ed1de9ba24439f00e99ceee41bc8008f0e38a53e56f6be",
+  "flora-073d72b7add6bf8c42668ab5.bin": "3ed1a794b4a35045fcd7c75f59ff526ac80d9fa5af114a96b7d8ea9e5364a0e2",
+  "flora-59cd8f5e729a53807a49f657.bin": "adb1482617679dadec8235226c02f562d454e7b1c501cf5e3d468f0a49344dd5",
+  "flora-2474fddf830ac261a194025d.bin": "e4eb3c5c11e82943730684388716c4fee77953494f3ab2afa0423b871706430a",
+  "flora-8e9240a82455aef499534228.bin": "a58f64aaffabd46506942de9cbab5faa3eb586e9a586eac4bc3fdcb8c76d67dd",
+  "flora-3088fea9fa0cd7413db97287.bin": "6d53d1bfee50153ce08dc3f9e152ca6f13e38d4e2d3094f8e8798adf712d1573",
+  "flora-8191ffcefce1a51afde1a20d.bin": "b55fbbcbead1d9f19e6c298c14fb9d58af61bf3cb37ecac2d8d2c9cbe5c00cb4",
+  "game.html": "566eef1d05a717a5711a9afc1165e4d1ea45785c1cf05eb62034f93bbd7218b8",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 151072676,
+   "sha256": "49cd7105e63e893392245dfad585c30e35a6e6d5d7c7bbe3ff6288067ad4954a",
+   "compressed": 136427297
+  },
+  "desktop": {
+   "size": 184115880,
+   "sha256": "0ed89bc2dcade9fd879b24c889c5e94ca67c2cdc1c918a157a12baa44f22a8b0",
+   "compressed": 169168954
+  }
+ },
+ "assets": "../b0f3ad4554ea/release.json",
+ "commit": "58ef14c795390f5ec2bb074baa1e2374adc9980b",
+ "build": "58ef14c79539"
+}

@@ -1,0 +1,29 @@
+{
+ "version": 151,
+ "previous": "063cf9c72a2a",
+ "html": "5e3739c1f9a545112984a475355829503948fc9befdd1490a67bb94a60667377",
+ "files": {
+  "cam-ec44a4fdc0e9fed35f152ccf.bin": "a14200bdef8925ddb27e790a942704a5c00f10ad4ade28ac73e385fe96a2e7a3",
+  "cam-9b7d676e873f54358c9c4061.bin": "106fbf9747494415c5340102f94e199d61e93e354651201ac34c99c8c0be2573",
+  "cam-9752fd18ffda32933f86ed44.bin": "3d8e65ebd2b8f39967cc2598276a52962903c685ebe95d5f957fd824b1bd3d63",
+  "cam-5e1524a96ab4ff45abb6efa4.bin": "9efeba3e605b7466059f03d5fa2be76454776dec158eb902a8a6a83fe64ffc08",
+  "cam-c07b72e9774a44bee11201a5.bin": "f44fb5dbd620a9010615fab5938aa86a450e3b4f01adb375edea722b0361b6c4",
+  "game.html": "5e3739c1f9a545112984a475355829503948fc9befdd1490a67bb94a60667377",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 128522076,
+   "sha256": "ee7c5a59fa016dd55ec2e88da3784f4221f6f9d5324c43899b2d4ecfe1e3e4e1",
+   "compressed": 117751223
+  },
+  "desktop": {
+   "size": 150810060,
+   "sha256": "9d4f774ce1239bfec02c16d99890bd5d25d1e729445d33e43b05b347a202c088",
+   "compressed": 140058900
+  }
+ },
+ "assets": "../063cf9c72a2a/release.json",
+ "commit": "9127bd9731f88daebcaf336ac9df6e1315ed7503",
+ "build": "9127bd9731f8"
+}

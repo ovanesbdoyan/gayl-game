@@ -1,0 +1,24 @@
+{
+ "version": 149,
+ "build": "69fc46d03a40",
+ "commit": "69fc46d03a401ab9804fe740d409f38f3efdfbf5",
+ "previous": "6634234f7e04",
+ "html": "861729480c9b7c2e957377d7a5e3ec6698edb2bf582654a2b4f7dff01e725e32",
+ "files": {
+  "game.html": "861729480c9b7c2e957377d7a5e3ec6698edb2bf582654a2b4f7dff01e725e32",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 121212052,
+   "sha256": "4a602288067167f298bc3ef3834cd20264c3e808ebcfb668afa8c4a8cc4b17b3",
+   "compressed": 110669499
+  },
+  "desktop": {
+   "size": 128312692,
+   "sha256": "7133010522dc9bc9e1fd646e169b9a196aa805703a8b76dfe72c1c34baef2692",
+   "compressed": 117770141
+  }
+ },
+ "assets": "../6634234f7e04/release.json"
+}

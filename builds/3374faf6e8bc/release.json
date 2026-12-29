@@ -1,0 +1,32 @@
+{
+ "version": 160,
+ "previous": "d9804991917a",
+ "files": {
+  "fruit-55414ca6a86161b701c96e62.bin": "f36e7d9292631c8afd1c143b341d397797a983202f5c2bb86c9a8872dac9a32b",
+  "fruit-19e246cd3e983b9780c0cc5b.bin": "66a08786745223bce0b1f136d1b5ca91e6e3135b202150fa1b2d0657ce135719",
+  "fruit-ad36d2b903a8249ab1809261.bin": "77246384e2c3bf89741bdfacee26c11773e478a0d8f11d813ecffc32385bfa6b",
+  "fruit-fbfd380c6ee3b0f77f2c3c24.bin": "68e5c641b14ab69bd623c6c836b51c9f2afd44a1782c158bd55d0cf9a9f90469",
+  "fruit-d19fd769e90e61f22d827c20.bin": "abd95f5367a8f2dcbce9e352a978a6782a28dfaef6fc991d1e4d82be28ba5dd6",
+  "fruit-4622bf7b4ef2af67e5e56bfc.bin": "bb3981b1622cae1af99b9d430ff02834d161118bfcf461bc0032d2951876f7a3",
+  "fruit-7e68212b381de141d26f9e0f.bin": "d62672b63902171ea38ee78ba355b7ad48452cdf2b02a3eb4386831798786c01",
+  "fruit-ead40af0702c18bc2a3e30f3.bin": "c2a84106a852147e1f697125e691d7768d66bd0d5517c50ce6f78d335f6748bd",
+  "game.html": "052ff033b168e2fbddd72b6b2f8952f02d351b4f73a09e3cde18f6293af1d64c",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 160989012,
+   "sha256": "d7f8a342114cc0617281f8a7de13ca4680ab986e0bf2ca500c4d9c7d7324b0c5",
+   "compressed": 144592311
+  },
+  "desktop": {
+   "size": 195757880,
+   "sha256": "823bfcf4b7cd28fb0e34b8c5f27e96cc84ab9c43cb2c96270e7b4edc31350934",
+   "compressed": 178989186
+  }
+ },
+ "html": "052ff033b168e2fbddd72b6b2f8952f02d351b4f73a09e3cde18f6293af1d64c",
+ "assets": "../2079d99cf757/release.json",
+ "commit": "3374faf6e8bc258d315ca5e0ca1e1734ba449cb1",
+ "build": "3374faf6e8bc"
+}

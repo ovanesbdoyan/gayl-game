@@ -1,0 +1,29 @@
+{
+ "version": 167,
+ "previous": "ffd7574331cd",
+ "files": {
+  "forest167-7c6fff7901429f0131edaf0d.bin": "ef01b019a26fb29fa2f8b32b19cd5c4c27c1fa5fc5fd7afa035ff801c4b0d535",
+  "forest167-2f18870740f07149b7aad4f5.bin": "94838da08bac9e8eea1f30a8b1f312f93e3f0e023e70db20c2f20989aa568188",
+  "forest167-cd921a79dd23dd243a4b690b.bin": "42e6d1488ed4e09242c0f0da2fdeb346e15d8881841bcd8a1b4be99441e5c932",
+  "forest167-03ec0e77630ccd42c6e1d446.bin": "5216e65cc5c960ce5e151688c0326a1c452c5444fa8066ccca460577a74c05b7",
+  "forest167-3f36eaea86516e5c30760d48.bin": "cb707032be53a7f54cd1a45f852b3ebe15242a6c8cb02326df94ca0036a718b2",
+  "game.html": "75411f5699c71459e585f8c13bc95ce987d15da8141329b806cf77fafcf7f43e",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 181097964,
+   "sha256": "7994a6a5268bbb3f0b43ff42f1bcd62a79499e603177176390c801203b22101a",
+   "compressed": 156303061
+  },
+  "desktop": {
+   "size": 215923888,
+   "sha256": "f25e8d6b8b3b81b2ea3c1b5aeb83eda7d3e8170d3588931f001fa4e3a55a41a7",
+   "compressed": 190756991
+  }
+ },
+ "html": "75411f5699c71459e585f8c13bc95ce987d15da8141329b806cf77fafcf7f43e",
+ "assets": "../2079d99cf757/release.json",
+ "commit": "3476c78b3d9d5a8c40809b19bb29cebbc5dc6559",
+ "build": "3476c78b3d9d"
+}

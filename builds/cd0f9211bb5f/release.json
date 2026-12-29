@@ -1,0 +1,29 @@
+{
+ "version": 168,
+ "previous": "3476c78b3d9d",
+ "files": {
+  "sky168-414286430fa48c5bca6bd4e6.bin": "a1ec22230ce86b04aaaafe41734a968b98fa771be1d4e370861c6d3c9e3840c4",
+  "sky168-46a405dd58c2a95de165ec2a.bin": "92d30711d929864aab9d154460230de2111f409d7f8b1cf11ce9ab055e7cc2b0",
+  "sky168-a1c0ab9488e527823a41fecf.bin": "c7f6295c0664b12e311fce85dee9dcab0d161d4bc4786992ba6b76a4a247d3a4",
+  "sky168-1bae2522456435313d121606.bin": "1b60f63e3dc384e7e635740aba548cbc2f5d939a159255344f09621b99230a9d",
+  "sky168-d2bb3fa99d6e84efcd1698ac.bin": "4da2cc0a77a8f0d7a94fe78eccece071e87bc1473d9b94c70c02ba2a718e6def",
+  "game.html": "bd89accc43b6cf99d378748d21c5510cfa3c4cfe159b7c5c76b76c4edfb14ed4",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 183930228,
+   "sha256": "402d147a72b91598201d294c6c32a45c22b046b235350d10d76a9ed5c6eaf413",
+   "compressed": 158966915
+  },
+  "desktop": {
+   "size": 218756152,
+   "sha256": "7dd0f0eec1844a93baf9a8317b847fbffef19d5bb23c1d4b31151ed9da16c842",
+   "compressed": 193420854
+  }
+ },
+ "html": "bd89accc43b6cf99d378748d21c5510cfa3c4cfe159b7c5c76b76c4edfb14ed4",
+ "assets": "../2079d99cf757/release.json",
+ "commit": "cd0f9211bb5fb9bcf849addcccaaa1da2e39f3de",
+ "build": "cd0f9211bb5f"
+}

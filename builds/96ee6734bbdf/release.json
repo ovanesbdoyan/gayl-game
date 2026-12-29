@@ -1,0 +1,32 @@
+{
+ "version": 163,
+ "previous": "7d088cb16fc1",
+ "files": {
+  "preflight-10cd5a57b125fb4f8430ac37.bin": "a7cd03f68e2cd8360f3a1a0ba39bd89fb3de3cc241390e1025c61385db7f2cb7",
+  "preflight-e69d69ad81cbfb14762a5455.bin": "21ec7445644eb3e2eed983eef4879aa8e5ced6a148dbea74cf4e11fa0773d9bb",
+  "preflight-c672abc536cdd955787208e1.bin": "a6733bf7786903110f4488c783335297502e8683e4196420130e0c7a353804bc",
+  "preflight-d09876d34c52be560319f1ac.bin": "fef26cfb4bc9b3194ebba2fb3b9c46f3465bf1d71b0b3ccf890f4e72709e6372",
+  "preflight-e9a083ff234fb96116a99320.bin": "6e6705d294088d6c241a44e5bd9a27e4c553a88c0de164c0a4529f205ed4a8d1",
+  "preflight-b8db95426c190cb7a5098bc1.bin": "16de3f89544afd5f4dfc1c05c0435a95eb4ecf3274f4f4077d5018f1792bef1b",
+  "preflight-b946a966fd42a5cd23fa8c72.bin": "2eb0e23217bd8b7bf1abed15aa00337d9ab8b3c30c8ab04bd21953498fa28f90",
+  "preflight-9d13cec67d3a10ac6152da52.bin": "a45a26318789488336c6ebec8fa5036337c62599bca62321682158715325d750",
+  "game.html": "2c56d5b157d130b06fb7194ce484236606da1bdfb0fc63ad3c2f7d31b96bc770",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 170893240,
+   "sha256": "be7b48278c52b9858f9349c737e753036e0694a45ba5b753a9951035cee776d6",
+   "compressed": 148857796
+  },
+  "desktop": {
+   "size": 205719164,
+   "sha256": "21e03bd38e424e48f57606b3fa6d760c359fc70e4306b87c62e34d944ac4575f",
+   "compressed": 183311705
+  }
+ },
+ "html": "2c56d5b157d130b06fb7194ce484236606da1bdfb0fc63ad3c2f7d31b96bc770",
+ "assets": "../2079d99cf757/release.json",
+ "commit": "96ee6734bbdf33fefcae69ce628a7f2a725fc17c",
+ "build": "96ee6734bbdf"
+}

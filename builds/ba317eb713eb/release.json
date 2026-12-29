@@ -1,0 +1,30 @@
+{
+ "version": 157,
+ "previous": "3c9021c1430c",
+ "html": "0ff97716035b4be3c45c4f6604cbf882ad20a0d8bd18f251c2b3bcbcaf8abf0a",
+ "files": {
+  "flora-fc00e22f318f1deb38c3494f.bin": "2acff7d2266c054d3b5f4a5260fb5ff94589ff4eb5e68600e6b94f0f41a7f53d",
+  "flora-a29a30b533ffdcdeea18894d.bin": "ffa238818dc560a0d51c48d986960ed5537cfd79a02b8be459a5aa168fbff1ee",
+  "flora-fc8aef84921d1d98ad84de1b.bin": "03a599a6869d95da353b10e250bd81687fc1903336fb309b4a26d8ccd3e63070",
+  "flora-6d1f5c446ccb448fa3954a02.bin": "f60fac3067d27ebb89a9e7434319fb8971e76fe09c32324ade57a8abd1cd8557",
+  "flora-32d71e01e8934871858ce96f.bin": "a34a4f2d3a2d67964390183077943ad85a20d38269788b7e12eecb2d392fd3c1",
+  "flora-e31a8d32b543b784e12d6060.bin": "81c3540be7e923d22d8192458c9ea3a6d522cd1aab4fe228d76f74b7869bfe1f",
+  "game.html": "0ff97716035b4be3c45c4f6604cbf882ad20a0d8bd18f251c2b3bcbcaf8abf0a",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 154790292,
+   "sha256": "31b011a127094880c8b4bfd77e8047d0be6908aa3f11dddee653087f276fa5de",
+   "compressed": 139052756
+  },
+  "desktop": {
+   "size": 189559176,
+   "sha256": "4d809e0f19be38518de2861abc053c649aab8ac1099b72a007c770ebe7eca8ac",
+   "compressed": 173449634
+  }
+ },
+ "assets": "../2079d99cf757/release.json",
+ "commit": "ba317eb713ebd635e71f701638f08f51565c8943",
+ "build": "ba317eb713eb"
+}

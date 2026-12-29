@@ -1,0 +1,29 @@
+{
+ "version": 155,
+ "previous": "2079d99cf757",
+ "html": "e2cedcd8ea7df5c1c3e1b11532cabca9358a7cad00650e17ee27ff5c6c4d7790",
+ "files": {
+  "earth-c71cf7e442ec872c1b110c8d.bin": "b4f4416bfcda73c012e9c0b34d00645f312da52ccd5a684d7d14ca9b1b15e110",
+  "earth-9d90227d01dc00e0b0af1b8d.bin": "9d90227d01dc00e0b0af1b8d7015e91e59c25959b3e8ff178ba1a0f7334ef3e6",
+  "earth-0cf2d92ea44ad94086f15b90.bin": "854366c49187e38a9e3bf897f33da94d4c3034e05d3d81590de8923f05d028b3",
+  "earth-f4eadbf4243a0c5b7d50d816.bin": "918769dd80097225f4cf54d55c38cfbaa8980ba30143d060051a8e647310bdb1",
+  "earth-f9d983381f7e93a39a7d2bbf.bin": "9ec3128a532c49baf4db92a2f3a804879e8b050f56321e89c668f9704f341ec9",
+  "game.html": "e2cedcd8ea7df5c1c3e1b11532cabca9358a7cad00650e17ee27ff5c6c4d7790",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 152595268,
+   "sha256": "d1f49b8a7e7c2622dd4da43fc8bca9f0a678646aad57d4134dc88ce4fafd7017",
+   "compressed": 137502623
+  },
+  "desktop": {
+   "size": 185666392,
+   "sha256": "d9e9a49165e7fcc29f31cf0bc8bd0b88a1f420c7c20ceb50eee9528e44d5116c",
+   "compressed": 170262567
+  }
+ },
+ "assets": "../2079d99cf757/release.json",
+ "commit": "a5e2dc3d8db9d532b4c03d2170f5f9c10d6a999b",
+ "build": "a5e2dc3d8db9"
+}

@@ -1,0 +1,29 @@
+{
+ "version": 170,
+ "previous": "9040fce390e4",
+ "files": {
+  "duck170-fcd5a54ce7743db4ae6c91fd.bin": "849ace49c97ebfacf413820e010424cd4df08144fe0a2adef796e32969e31673",
+  "duck170-1e1f93c3223cea3510e70cd1.bin": "edcbd23659f24abc91fa2eb288b5bb2ce865c1f22449893575aa9ca37944dd6e",
+  "duck170-6d908336e52be2c60e482cbb.bin": "ee62dd8f87fa953fdeffab379e1d019db1628f6a86e747e416069a72e4ea4935",
+  "duck170-354eca32e9a04eae66dd6266.bin": "c88fc57b346bb634831d0eee8ed61ce62dbc524689c73864c8d32fa1ad2a697d",
+  "duck170-05e3c158ea636a35ff0094b0.bin": "a3c9dd88b34f36d0c286f83f00aa8925e50674e678c112861ed64bd4c32dab76",
+  "game.html": "469571f80008042a8615f7ab01991654d099914627a3f5a090c47eebce5ca35d",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 183971092,
+   "sha256": "5756abdf11381fe0ab1a1aaeddb06cbb6bb34ff04a155c6bfeafe9acd5577797",
+   "compressed": 158982576
+  },
+  "desktop": {
+   "size": 218797016,
+   "sha256": "962ecbc3e4c0ee3a90a4f222a6fa6ade3525831b272781d587629fc0d6e59e0c",
+   "compressed": 193436513
+  }
+ },
+ "html": "469571f80008042a8615f7ab01991654d099914627a3f5a090c47eebce5ca35d",
+ "assets": "../2079d99cf757/release.json",
+ "commit": "c60b820141c746e431a12c576179e814b82b321f",
+ "build": "c60b820141c7"
+}

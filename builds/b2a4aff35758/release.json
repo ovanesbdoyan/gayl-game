@@ -1,0 +1,29 @@
+{
+ "version": 173,
+ "previous": "9c31af16a8d6",
+ "files": {
+  "shore173-1469abf4f8ba8e0bc6f3fad0.bin": "6c01e32a342ef59f95f70aa4376c572b86e9bc9f08da220f542fa93c9efbf913",
+  "shore173-c63aa6e3b79c826af29dabab.bin": "fbcf4e79c7b5bac818903f42224a3cffa592844825033dee4040a152d2222dd1",
+  "shore173-b55e074ade582016b931c198.bin": "253b116cc2e4db16fc054f224348eaaa41b945b6499047169132fa0d71dcbcda",
+  "shore173-82347446bf9334e80a555726.bin": "d5afa453498b9c6f7e2f40f37b4167099f74572fe9cec36bf0b4d8df171ffee5",
+  "shore173-6711e83bda369d096c5148e3.bin": "75589722ae5f98f2a7d17775bcafa9b0a37f9058cc4387a7c2a2f0a17c61d326",
+  "game.html": "a0ea9b954d0de081e15d72f3413cd3bbdcad4689dc0564c5d6488988842775af",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 184123232,
+   "sha256": "641113d678123480d02ed34a015399d786e9999735f98030c30c91e28627cfd9",
+   "compressed": 159054565
+  },
+  "desktop": {
+   "size": 218949156,
+   "sha256": "34ee41b2da003b37f08d0e06d17ccc52348864b87f09d176c7748f51777cc292",
+   "compressed": 193508502
+  }
+ },
+ "html": "a0ea9b954d0de081e15d72f3413cd3bbdcad4689dc0564c5d6488988842775af",
+ "assets": "../2079d99cf757/release.json",
+ "commit": "b2a4aff357586640a216a4f5ff089eae054bee14",
+ "build": "b2a4aff35758"
+}

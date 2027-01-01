@@ -1,0 +1,29 @@
+{
+ "version": 178,
+ "previous": "f438915985a7",
+ "files": {
+  "hybrid178-dceed266e6599f16dd144763.bin": "d0c21a4b3050db024310f484f2733859532f97331c36460dfe074182fe5464ab",
+  "hybrid178-a476cdda298fb04d2d13d01e.bin": "2d0974d490d4a640d0f81d1727f0fa460b1c9d2c48fd7226016aa942615b49c0",
+  "hybrid178-d1deb2b643a93282e199d13e.bin": "91178530f7d5e156d9506826fca142c509453ac00917fed7a736f5e7c5e7c980",
+  "hybrid178-e30e4a428b673c0e4c741bb3.bin": "6ee7d93d076a143670e0205da3840334544bc6e3836b8f29eb016ae9ead98845",
+  "hybrid178-ec30ca1e95a78a7aca707afc.bin": "f1526c883c78f3d3fcaa34800c7fa38366c0f1b75ab792fad012204c752054ea",
+  "game.html": "bdcdd0a3d07934f68e7e5a21201b57fa75d758aefbf37519ba571b02a1e7795b",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 194415356,
+   "sha256": "3cdd61f6a64aec23150c480c61a8f4f9206e87dda0146b70d05ddbb0352fa451",
+   "compressed": 167880150
+  },
+  "desktop": {
+   "size": 229241296,
+   "sha256": "f19d0ef64a9fa0d87fffbd5e5d08b8c2318a0762b4a8382937cfa17751043cd3",
+   "compressed": 201788601
+  }
+ },
+ "html": "bdcdd0a3d07934f68e7e5a21201b57fa75d758aefbf37519ba571b02a1e7795b",
+ "assets": "../2079d99cf757/release.json",
+ "build": "decb8b7e33d4",
+ "commit": "decb8b7e33d4f28a5025a8f06ee992af8e540838"
+}

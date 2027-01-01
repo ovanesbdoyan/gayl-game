@@ -1,0 +1,29 @@
+{
+ "version": 174,
+ "previous": "b2a4aff35758",
+ "files": {
+  "ncam174-3d6ea79a27fcc5274200067e.bin": "399f8ac7c6bf146dab8edb3da771e9775040a36f76135dfc9690ff0539aec477",
+  "ncam174-3f2b557c2a5e4cb67130966c.bin": "b009688a05a4171c02c6067443372869bfec4b6d46ae5c658d3706406a8d5b9e",
+  "ncam174-fec7da75676409a83ea762b6.bin": "b7c16c3ae46b116718acebb65c1242e227976652aa6cc7d042db6fa787b08876",
+  "ncam174-caf5adad92af7449ebc1e232.bin": "ff9a52b58952b639a1e8dc9bc34a04d99a6bc48b0e9e4d9aa34083bfb97b68ab",
+  "ncam174-5bb7021da5341affd998bdec.bin": "c1ec73beffe2e2691511a0d0a6c71a70998454d612dcf759fae316892798e2c9",
+  "game.html": "84723a5cbbb6f65f67f99fb355bcbcdcaadfccee2d4759cdd02bf16102725fb9",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 184197584,
+   "sha256": "3d91d45d76e53451617c4b1705b7ea0670f8cdfab22aef01d41811831df49422",
+   "compressed": 159081443
+  },
+  "desktop": {
+   "size": 219023508,
+   "sha256": "fbfcef5651905b63dad109a91d50c8b20c3d43af16fc3541cab3fe44dc7215d9",
+   "compressed": 193535381
+  }
+ },
+ "html": "84723a5cbbb6f65f67f99fb355bcbcdcaadfccee2d4759cdd02bf16102725fb9",
+ "assets": "../2079d99cf757/release.json",
+ "commit": "301816a4eb98902987d435484299acc538bc513c",
+ "build": "301816a4eb98"
+}

@@ -1,0 +1,32 @@
+{
+ "version": 178,
+ "previous": "b5c747c6d1f6",
+ "files": {
+  "corrective178-735e018325c06a6af4c92603.bin": "2ee57fa2a0883d64947485361ca3ca6e62313993d6dfbf723843e17e47ae5037",
+  "corrective178-5298af74c02e6fbc0455c6fc.bin": "97a059ddad12474a44662807f2b87285d11d53ce1cf4753a7b83f5603a1dee2b",
+  "corrective178-3ec90131e0e319493e0bc398.bin": "f5f0135111844f57f8497ebe6526ba145c83a68d837c2b94b0ba2a5a3ef7be9d",
+  "corrective178-6a36956c38e1fc5e13d5eefb.bin": "0db67cdc66cb9bd4ee1988246a7efcdff724f5ef6b7cdfb1343acea8d9bf030b",
+  "corrective178-92b78f3298e3d2fd325a3410.bin": "12c632f26d3bcfe22ca8d17ed7ce0a7ba2c3ebaac1bec25d5efd39a8727becb9",
+  "corrective178-ca64c6dfdc89af2b77e0b42a.bin": "68786c35f764667402c8230eef131cfc68fda9dd585ee358f91724df63de0b57",
+  "corrective178-3268347050ed6579cc99f446.bin": "d02525102b37a3aece7b1379d3a7262a0d84a2eb7dee5eaba587e9723d84e8f1",
+  "corrective178-e7af13e5178ec2b21b21af9d.bin": "0589d766be5d36d1c107d9b246d999234d198c73c6729abace7f43afeebb414f",
+  "game.html": "168841bf1817041d1142046ec61ee3a87b32edaa74918c9670a31bcfce64e721",
+  "index.html": "301fd14b7e6703a2cf4225ccf212a6e1f06e0d5b8e6d692451b319bc68979521"
+ },
+ "packs": {
+  "ios": {
+   "size": 203707108,
+   "sha256": "f9bfe384605b1b1f712e59c37f8f3fa9b1de4aef50bde3c367c83cb7151084a1",
+   "compressed": 176543705
+  },
+  "desktop": {
+   "size": 238533048,
+   "sha256": "f7467ced3d2a9d328842eaa7a946a72e3c46b65ebcdcd29e9c1d430acd3e339a",
+   "compressed": 210452151
+  }
+ },
+ "html": "168841bf1817041d1142046ec61ee3a87b32edaa74918c9670a31bcfce64e721",
+ "assets": "../2079d99cf757/release.json",
+ "build": "5df0226f933e",
+ "commit": "5df0226f933ebdeee46443259c1829519c38d767"
+}
